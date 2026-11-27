@@ -52,6 +52,12 @@ export const TRANSLATIONS: Record<Language, {
     close: string;
     inStockLabel: string;
     cashOnDeliveryNote: string;
+    tapToZoom: string;
+    dragToPan: string;
+    zoomIn: string;
+    zoomOut: string;
+    resetZoom: string;
+    angleLabel: string;
   };
   cart: {
     title: string;
@@ -178,6 +184,12 @@ export const TRANSLATIONS: Record<Language, {
       close: 'Fermer',
       inStockLabel: 'En stock disponible immédiatement',
       cashOnDeliveryNote: 'Paiement à la livraison après vérification du colis',
+      tapToZoom: 'Cliquer pour zoomer',
+      dragToPan: 'Glisser pour inspecter',
+      zoomIn: 'Zoomer',
+      zoomOut: 'Dézoomer',
+      resetZoom: 'Réinitialiser',
+      angleLabel: 'Vue',
     },
     cart: {
       title: 'Votre Panier',
@@ -304,6 +316,12 @@ export const TRANSLATIONS: Record<Language, {
       close: 'إغلاق',
       inStockLabel: 'متوفر وجاهز للتوصيل الفوري',
       cashOnDeliveryNote: 'الدفع عند الاستلام بعد معاينة الطلب',
+      tapToZoom: 'اضغط للتكبير',
+      dragToPan: 'اسحب للتفقد',
+      zoomIn: 'تكبير',
+      zoomOut: 'تصغير',
+      resetZoom: 'إعادة ضبط',
+      angleLabel: 'زاوية',
     },
     cart: {
       title: 'سلة المشتريات',
@@ -430,6 +448,12 @@ export const TRANSLATIONS: Record<Language, {
       close: 'Close',
       inStockLabel: 'In stock ready for immediate dispatch',
       cashOnDeliveryNote: 'Pay in cash after parcel inspection upon delivery',
+      tapToZoom: 'Click to zoom',
+      dragToPan: 'Drag to inspect',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Zoom out',
+      resetZoom: 'Reset',
+      angleLabel: 'View',
     },
     cart: {
       title: 'Your Bag',

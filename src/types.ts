@@ -14,6 +14,12 @@ export interface LocalizedList {
   en: string[];
 }
 
+export interface ProductColor {
+  name: LocalizedText;
+  hex: string;
+  image?: string;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -22,11 +28,13 @@ export interface Product {
   priceMAD: number;
   originalPriceMAD?: number;
   image: string;
+  images?: string[];
+  autoSwitchImages?: boolean;
   badge?: LocalizedText;
   isNewDrop?: boolean;
   inStock: boolean;
   sizes: string[];
-  colors: { name: LocalizedText; hex: string }[];
+  colors: ProductColor[];
   description: LocalizedText;
   features: LocalizedList;
 }

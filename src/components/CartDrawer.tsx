@@ -94,13 +94,14 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   const colorObj = item.product.colors.find(
                     (c) => c.hex === item.selectedColor
                   );
+                  const thumbSrc = colorObj?.image || item.product.image;
                   return (
                     <div key={item.id} className="pt-4 first:pt-0 flex gap-3.5">
                       <img
-                        src={item.product.image}
+                        src={thumbSrc}
                         alt={item.product.name}
                         referrerPolicy="no-referrer"
-                        className="w-20 h-20 object-contain p-1 rounded-lg bg-[#f5f5f7] border border-white/[0.08] shrink-0"
+                        className="w-20 h-20 object-contain rounded-lg bg-white border border-white/[0.08] shrink-0"
                       />
                       <div className="flex-1 flex flex-col justify-between">
                         <div>

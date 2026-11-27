@@ -7,6 +7,7 @@ import { COLORWAYS } from './data/themes';
 import { Navbar } from './components/Navbar';
 import { CategoryFilter } from './components/CategoryFilter';
 import { ProductCard } from './components/ProductCard';
+import { ImageZoomModal } from './components/ImageZoomModal';
 import { CartDrawer } from './components/CartDrawer';
 import { CheckoutModal } from './components/CheckoutModal';
 import { WhatsAppSuccessModal } from './components/WhatsAppSuccessModal';
@@ -82,6 +83,14 @@ export default function App() {
   // Modals & Drawers
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState<boolean>(false);
+  const [zoomState, setZoomState] = useState<{
+    product: Product | null;
+    imageIndex: number;
+    colorHex?: string;
+  }>({
+    product: null,
+    imageIndex: 0,
+  });
 
   // Success Receipt Modal
   const [successReceipt, setSuccessReceipt] = useState<{
@@ -299,6 +308,9 @@ export default function App() {
                 colorway={colorway}
                 isDark={isDark}
                 onAddToCart={handleAddToCart}
+                onOpenZoom={(prod, imageIndex, colorHex) =>
+                  setZoomState({ product: prod, imageIndex, colorHex })
+                }
               />
             ))}
           </div>
@@ -361,6 +373,18 @@ export default function App() {
           )}
         </button>
       </aside>
+
+      {/* High-Resolution Image Zoom & Multi-Angle Gallery Modal */}
+      <ImageZoomModal
+        product={zoomState.product}
+        initialImageIndex={zoomState.imageIndex}
+        initialColorHex={zoomState.colorHex}
+        lang={lang}
+        colorway={colorway}
+        isDark={isDark}
+        onClose={() => setZoomState({ product: null, imageIndex: 0 })}
+        onAddToCart={handleAddToCart}
+      />
 
       {/* Slide-over Cart Drawer */}
       <CartDrawer
