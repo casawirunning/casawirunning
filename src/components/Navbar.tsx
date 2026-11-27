@@ -33,24 +33,15 @@ export const Navbar: React.FC<NavbarProps> = ({
         ? 'bg-[#070709]/95 border-white/[0.08] text-white'
         : 'bg-white/95 border-zinc-200 text-zinc-900 shadow-sm'
     }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between gap-4 sm:gap-8">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-8">
         {/* Zone 1: Brand Wordmark */}
         <a
           href="#"
-          className={`group flex items-center gap-2.5 text-xl sm:text-2xl font-black tracking-tight whitespace-nowrap shrink-0 font-display ${
+          className={`group flex items-center gap-2 text-base sm:text-2xl font-black tracking-tight whitespace-nowrap shrink-0 font-display ${
             isDark ? 'text-white' : 'text-zinc-950'
           }`}
         >
-          <span
-            className="w-2.5 h-2.5 rounded-full transition-colors duration-300"
-            style={{ backgroundColor: colorway.dotColor, boxShadow: `0 0 12px ${colorway.dotColor}` }}
-          />
           <span className="uppercase tracking-tight">{settings.storeName}</span>
-          <span className={`text-[10px] tracking-widest uppercase font-mono px-1.5 py-0.5 rounded border hidden sm:inline ${
-            isDark ? 'bg-white/[0.06] text-zinc-400 border-white/[0.08]' : 'bg-zinc-100 text-zinc-600 border-zinc-200'
-          }`}>
-            CASA
-          </span>
         </a>
 
         {/* Zone 2: Navigation Links */}
@@ -89,12 +80,12 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Zone 3: Theme Toggle + Language Toggle + Shopping Bag */}
-        <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-3.5 shrink-0">
           {/* Light / Dark Mode Toggle */}
           <button
             onClick={onToggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className={`p-2 rounded-lg border transition-colors cursor-pointer flex items-center justify-center ${
+            className={`p-1.5 sm:p-2 rounded-lg border transition-colors cursor-pointer flex items-center justify-center ${
               isDark
                 ? 'bg-white/[0.04] border-white/[0.08] text-zinc-300 hover:text-white hover:bg-white/[0.08]'
                 : 'bg-zinc-100 border-zinc-200 text-zinc-700 hover:text-black hover:bg-zinc-200'

@@ -100,7 +100,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         src={item.product.image}
                         alt={item.product.name}
                         referrerPolicy="no-referrer"
-                        className="w-20 h-20 object-cover rounded-lg bg-[#070709] border border-white/[0.08] shrink-0"
+                        className="w-20 h-20 object-contain p-1 rounded-lg bg-[#f5f5f7] border border-white/[0.08] shrink-0"
                       />
                       <div className="flex-1 flex flex-col justify-between">
                         <div>

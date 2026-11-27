@@ -18,15 +18,15 @@ const LANG_STORAGE_KEY = 'casawi_running_lang';
 const THEME_STORAGE_KEY = 'casawi_running_theme';
 
 export default function App() {
-  // Store Settings (Default to user requirements: 0681031707 & casawirunning1)
+  // Store Settings (Default to user requirements: 0681031407 & casawirunning1)
   const [settings] = useState<StoreSettings>(() => {
     try {
       const saved = localStorage.getItem(SETTINGS_STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        // Ensure new phone number is prioritized
-        if (parsed.whatsappNumber && !parsed.whatsappNumber.includes('681031707')) {
-          parsed.whatsappNumber = '0681031707';
+        // Ensure latest phone number 0681031407 is prioritized
+        if (parsed.whatsappNumber && !parsed.whatsappNumber.includes('681031407')) {
+          parsed.whatsappNumber = '0681031407';
         }
         return parsed;
       }
@@ -34,7 +34,7 @@ export default function App() {
       // Ignore
     }
     return {
-      whatsappNumber: '0681031707',
+      whatsappNumber: '0681031407',
       tiktokHandle: 'casawirunning1',
       storeName: 'Casawi Running',
     };
@@ -256,19 +256,18 @@ export default function App() {
       />
 
       {/* Main Content: Straight into ALL DROPS */}
-      <main id="drops" className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <main id="drops" className="flex-1 max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8 py-6 sm:py-12">
         {/* Section Heading: ALL DROPS */}
-        <div className={`flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 pb-4 border-b ${
+        <div className={`flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8 pb-4 border-b ${
           isDark ? 'border-white/[0.08]' : 'border-zinc-200'
         }`}>
           <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#2563EB]" />
+            <div className="flex items-center gap-2 mb-1">
               <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#2563EB]">
                 CASABLANCA STREETWEAR
               </span>
             </div>
-            <h1 className={`text-3xl sm:text-4xl font-extrabold font-display tracking-tight uppercase ${
+            <h1 className={`text-2xl sm:text-4xl font-extrabold font-display tracking-tight uppercase ${
               isDark ? 'text-white' : 'text-zinc-950'
             }`}>
               {lang === 'ar' ? 'جميع القطع والإصدارات' : lang === 'fr' ? 'TOUS LES DROPS' : 'ALL DROPS'}
@@ -289,9 +288,9 @@ export default function App() {
           isDark={isDark}
         />
 
-        {/* Product Cards Grid */}
+        {/* Product Cards Grid: 2 columns side-by-side on mobile, 3 columns on desktop */}
         {filteredProducts.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
             {filteredProducts.map((product) => (
               <ProductCard
                 key={product.id}
