@@ -321,9 +321,9 @@ export const INITIAL_PRODUCTS: Product[] = [
     },
   },
   {
-    id: 'nike-women-fuchsia-black-set',
-    name: 'Nike Ensemble Sport Femme Fuchsia Électrique & Noir – Veste à Capuche et Pantalon ⚡️',
-    brand: 'Nike Women',
+    id: 'nike-fuchsia-black-set',
+    name: 'Nike Ensemble Sport Fuchsia Électrique & Noir – Veste à Capuche et Pantalon ⚡️',
+    brand: 'Nike ',
     category: 'jackets',
     priceMAD: 300,
     image: '/assets/aistudio/image_d5a170d3.png',
@@ -337,14 +337,14 @@ export const INITIAL_PRODUCTS: Product[] = [
       },
     ],
     description: {
-      fr: 'Ensemble sport femme Nike coloris Fuchsia Électrique, noir et blanc avec veste zippée à capuche et pantalon assorti.',
-      ar: 'طقم رياضي نسائي من نايك باللون الفوشيا الكهربائي والأسود والأبيض، يضم سترة بغطاء رأس وسروال متناسق.',
-      en: 'Women’s Nike tracksuit in Electric Fuchsia, black, and crisp white with hooded zip windbreaker and tapered track pants.',
+      fr: 'Ensemble sport Nike coloris Fuchsia Électrique, noir et blanc avec veste zippée à capuche et pantalon assorti.',
+      ar: 'طقم رياضي  من نايك باللون الفوشيا الكهربائي والأسود والأبيض، يضم سترة بغطاء رأس وسروال متناسق.',
+      en: 'Nike tracksuit in Electric Fuchsia, black, and crisp white with hooded zip windbreaker and tapered track pants.',
     },
     features: {
       fr: ['Coupe féminine athlétique', 'Colorblock Fuchsia Électrique vif', 'Veste zippée + pantalon assorti'],
-      ar: ['قصة نسائية رياضية أنيقة', 'ألوان فوشيا كهربائي جذابة', 'طقم كامل سترة وسروال'],
-      en: ['Athletic women’s silhouette', 'Vibrant Electric Fuchsia blocking', 'Matching hooded jacket & pants'],
+      ar: ['قصة رياضية أنيقة', 'ألوان فوشيا كهربائي جذابة', 'طقم كامل سترة وسروال'],
+      en: ['Athletic silhouette', 'Vibrant Electric Fuchsia blocking', 'Matching hooded jacket & pants'],
     },
   },
   {
