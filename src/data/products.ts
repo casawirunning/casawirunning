@@ -388,7 +388,6 @@ export const INITIAL_PRODUCTS: Product[] = [
     images: [
       '/assets/aistudio/image_51c55a3c.png',
       '/assets/aistudio/image_b51abe4a.png',
-      '/assets/aistudio/image_a1431fb9.png',
     ],
     autoSwitchImages: true,
     isNewDrop: true,
@@ -421,7 +420,6 @@ export const INITIAL_PRODUCTS: Product[] = [
     images: [
       '/assets/aistudio/image_d0717043.png',
       '/assets/aistudio/image_3adc5046.png',
-      '/assets/aistudio/image_ef44df79.png',
     ],
     autoSwitchImages: true,
     isNewDrop: true,
