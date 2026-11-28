@@ -9,6 +9,8 @@ import {
   ShoppingBag,
   Check,
   Move,
+  Play,
+  Pause,
 } from 'lucide-react';
 import { Language, Product } from '../types';
 import { TRANSLATIONS } from '../data/translations';
@@ -52,6 +54,7 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
   const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [isAddedRecently, setIsAddedRecently] = useState<boolean>(false);
+  const [isSliding, setIsSliding] = useState<boolean>(false);
 
   const stageRef = useRef<HTMLDivElement>(null);
   const dragOriginRef = useRef<{
@@ -65,8 +68,10 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
   // Sync modal state whenever product opens or changes
   useEffect(() => {
     if (!product) return;
+    const imgs =
+      product.images && product.images.length > 0 ? product.images : [product.image];
     setActiveIndex(
-      initialImageIndex >= 0 && initialImageIndex < galleryImages.length
+      initialImageIndex >= 0 && initialImageIndex < imgs.length
         ? initialImageIndex
         : 0
     );
@@ -75,7 +80,28 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
     setZoom(1);
     setPan({ x: 0, y: 0 });
     setIsAddedRecently(false);
+    // Keep auto-sliding active when viewing multi-image products that auto-slide
+    setIsSliding(Boolean(product.autoSwitchImages && imgs.length > 1));
   }, [product, initialImageIndex, initialColorHex]);
+
+  // Smooth slideshow while viewing at 100% zoom
+  useEffect(() => {
+    if (!product || !isSliding || galleryImages.length <= 1 || zoom > 1 || isDragging) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => {
+        const nextIdx = (prev + 1) % galleryImages.length;
+        const imgUrl = galleryImages[nextIdx];
+        const matchingColor = product.colors.find((c) => c.image === imgUrl);
+        if (matchingColor) {
+          setSelectedColorHex(matchingColor.hex);
+        }
+        return nextIdx;
+      });
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [product, isSliding, galleryImages, zoom, isDragging]);
 
   const clampPan = useCallback(
     (nextX: number, nextY: number, currentZoom: number) => {
@@ -115,14 +141,14 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
   );
 
   const handleSelectImage = useCallback(
-    (idx: number) => {
+    (idx: number, pauseSlide: boolean = true) => {
       if (!product || galleryImages.length === 0) return;
+      if (pauseSlide) setIsSliding(false);
       const safeIdx = (idx + galleryImages.length) % galleryImages.length;
       setActiveIndex(safeIdx);
       setZoom(1);
       setPan({ x: 0, y: 0 });
 
-      // Sync color if gallery image maps to a color variant
       const imgUrl = galleryImages[safeIdx];
       const matchingColor = product.colors.find((c) => c.image === imgUrl);
       if (matchingColor) {
@@ -154,7 +180,6 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
 
   if (!product) return null;
 
-  const activeImageSrc = galleryImages[activeIndex] || product.image;
   const activeColorObj =
     product.colors.find((c) => c.hex === selectedColorHex) || product.colors[0];
 
@@ -195,7 +220,6 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
     dragOriginRef.current = null;
     setIsDragging(false);
 
-    // Clean click/tap toggles 1x <-> 2.25x centered near tap point
     if (!wasMoved) {
       if (zoom === 1 && stageRef.current) {
         const rect = stageRef.current.getBoundingClientRect();
@@ -220,6 +244,7 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
 
   const handleColorPick = (hex: string, colorImage?: string) => {
     setSelectedColorHex(hex);
+    setIsSliding(false);
     if (colorImage) {
       const idx = galleryImages.indexOf(colorImage);
       if (idx !== -1) {
@@ -273,6 +298,26 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
+            {galleryImages.length > 1 && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (!isSliding && zoom > 1) handleResetZoom();
+                  setIsSliding((s) => !s);
+                }}
+                aria-label={isSliding ? 'Pause slide' : 'Auto slide'}
+                title={isSliding ? 'Pause slide' : 'Auto slide'}
+                className={`p-2 rounded-lg transition-colors cursor-pointer ${
+                  isSliding
+                    ? 'bg-[#2563EB] text-white'
+                    : isDark
+                      ? 'bg-white/[0.06] hover:bg-white/[0.12] text-zinc-200'
+                      : 'bg-zinc-200/70 hover:bg-zinc-200 text-zinc-800'
+                }`}
+              >
+                {isSliding ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+              </button>
+            )}
             <button
               type="button"
               onClick={() => handleStepZoom('out')}
@@ -334,7 +379,7 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
           </div>
         </div>
 
-        {/* High-Resolution Interactive Image Stage */}
+        {/* High-Resolution Interactive Image Stage with Smooth Slide Track */}
         <div
           ref={stageRef}
           onPointerDown={handlePointerDown}
@@ -342,7 +387,7 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
           onPointerUp={handlePointerUp}
           onPointerCancel={() => setIsDragging(false)}
           onWheel={handleWheel}
-          className={`relative w-full h-[46vh] sm:h-[56vh] bg-white overflow-hidden select-none touch-none flex items-center justify-center ${
+          className={`relative w-full h-[46vh] sm:h-[56vh] bg-white overflow-hidden select-none touch-none ${
             zoom > 1
               ? isDragging
                 ? 'cursor-grabbing'
@@ -350,19 +395,43 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
               : 'cursor-zoom-in'
           }`}
         >
-          <img
-            src={activeImageSrc}
-            alt={`${product.name} - ${activeIndex + 1}`}
-            referrerPolicy="no-referrer"
-            draggable={false}
-            className={`max-w-full max-h-full w-full h-full object-contain ${
-              isDragging ? 'transition-none' : 'transition-transform duration-200 ease-out'
-            }`}
+          <div
+            dir="ltr"
+            className="flex w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
             style={{
-              transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
-              transformOrigin: 'center center',
+              transform: `translate3d(-${activeIndex * 100}%, 0, 0)`,
             }}
-          />
+          >
+            {galleryImages.map((imgSrc, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <div
+                  key={`zoom-slide-${idx}`}
+                  className="w-full h-full shrink-0 flex items-center justify-center overflow-hidden"
+                >
+                  <img
+                    src={imgSrc}
+                    alt={`${product.name} - ${idx + 1}`}
+                    referrerPolicy="no-referrer"
+                    draggable={false}
+                    className={`max-w-full max-h-full w-full h-full object-contain ${
+                      isDragging
+                        ? 'transition-none'
+                        : 'transition-transform duration-200 ease-out'
+                    }`}
+                    style={
+                      isActive
+                        ? {
+                            transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
+                            transformOrigin: 'center center',
+                          }
+                        : undefined
+                    }
+                  />
+                </div>
+              );
+            })}
+          </div>
 
           {/* Prev / Next Navigation Arrows for Multi-Angle Gallery */}
           {galleryImages.length > 1 && (

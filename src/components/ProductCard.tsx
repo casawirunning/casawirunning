@@ -30,22 +30,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     product.colors[0]?.hex || '#09090b'
   );
   const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
-  const [isHovered, setIsHovered] = useState<boolean>(false);
   const [isColorPinned, setIsColorPinned] = useState<boolean>(false);
   const [isAddedRecently, setIsAddedRecently] = useState<boolean>(false);
   const [imageError, setImageError] = useState<boolean>(false);
 
-  // Targeted 4-second auto-switching ONLY for products with autoSwitchImages (Moncler Vest)
+  // Smooth continuous sliding for Moncler Vest & Nike Running Division Spider products
   useEffect(() => {
-    if (
-      !product.autoSwitchImages ||
-      galleryImages.length <= 1 ||
-      isHovered ||
-      isColorPinned
-    ) {
+    if (!product.autoSwitchImages || galleryImages.length <= 1 || isColorPinned) {
       return;
     }
 
+    const intervalMs = product.colors.length > 1 ? 4000 : 3200;
     const timer = window.setInterval(() => {
       setActiveImageIndex((prev) => {
         const nextIdx = (prev + 1) % galleryImages.length;
@@ -56,16 +51,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         }
         return nextIdx;
       });
-    }, 4000);
+    }, intervalMs);
 
     return () => window.clearInterval(timer);
-  }, [
-    product.autoSwitchImages,
-    product.colors,
-    galleryImages,
-    isHovered,
-    isColorPinned,
-  ]);
+  }, [product.autoSwitchImages, product.colors, galleryImages, isColorPinned]);
 
   const handleSelectColor = (hex: string, colorImage?: string) => {
     setSelectedColorHex(hex);
@@ -81,11 +70,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const handleSelectDot = (e: React.MouseEvent, idx: number) => {
     e.stopPropagation();
     setActiveImageIndex(idx);
-    setIsColorPinned(true);
-    const img = galleryImages[idx];
-    const matchingColor = product.colors.find((c) => c.image === img);
-    if (matchingColor) {
-      setSelectedColorHex(matchingColor.hex);
+    if (product.colors.length > 1) {
+      setIsColorPinned(true);
+      const img = galleryImages[idx];
+      const matchingColor = product.colors.find((c) => c.image === img);
+      if (matchingColor) {
+        setSelectedColorHex(matchingColor.hex);
+      }
     }
   };
 
@@ -100,8 +91,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
   return (
     <article
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
       className={`group relative flex flex-col rounded-xl overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl ${
         isDark
           ? 'bg-[#0c0d11] hover:bg-[#111319] border border-white/[0.08] hover:border-white/[0.2] hover:shadow-black/60'
@@ -125,25 +114,33 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         }`}
       >
         {!imageError ? (
-          product.autoSwitchImages && galleryImages.length > 1 ? (
-            galleryImages.map((imgSrc, idx) => (
-              <img
-                key={`${product.id}-slide-${idx}`}
-                src={imgSrc}
-                alt={`${product.name} ${idx + 1}`}
-                onError={() => setImageError(true)}
-                referrerPolicy="no-referrer"
-                loading="lazy"
-                className={`absolute inset-0 w-full h-full object-contain object-center transition-all duration-500 ease-out group-hover:scale-[1.03] ${
-                  idx === activeImageIndex
-                    ? 'opacity-100'
-                    : 'opacity-0 pointer-events-none'
-                }`}
-              />
-            ))
+          galleryImages.length > 1 ? (
+            <div
+              dir="ltr"
+              className="flex w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              style={{
+                transform: `translate3d(-${activeImageIndex * 100}%, 0, 0)`,
+              }}
+            >
+              {galleryImages.map((imgSrc, idx) => (
+                <div
+                  key={`${product.id}-slide-${idx}`}
+                  className="w-full h-full shrink-0"
+                >
+                  <img
+                    src={imgSrc}
+                    alt={`${product.name} ${idx + 1}`}
+                    onError={() => setImageError(true)}
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    className="w-full h-full object-contain object-center group-hover:scale-[1.03] transition-transform duration-300 ease-out"
+                  />
+                </div>
+              ))}
+            </div>
           ) : (
             <img
-              src={galleryImages[activeImageIndex] || product.image}
+              src={product.image}
               alt={product.name}
               onError={() => setImageError(true)}
               referrerPolicy="no-referrer"
