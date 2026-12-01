@@ -188,13 +188,12 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'nike-emerald-black-gilet',
-    name: 'Nike Gilet Sans Manches Dri-FIT – Vert Émeraude & Noir | Léger & Sportif',
+    name: 'Nike Gilet Sans Manches Dri-FIT – Noir | Léger & Sportif',
     brand: 'Nike Dri-FIT',
     category: 'jackets',
     priceMAD: 500,
-    image: '/assets/aistudio/image_a3310f9f.png',
+    image: '/assets/aistudio/image_76dfff24.png',
     images: [
-      '/assets/aistudio/image_a3310f9f.png',
       '/assets/aistudio/image_76dfff24.png',
     ],
     isNewDrop: true,
@@ -202,25 +201,26 @@ export const INITIAL_PRODUCTS: Product[] = [
     sizes: ['L'],
     colors: [
       {
-        name: { fr: 'Vert Émeraude', ar: 'أخضر زمردي', en: 'Emerald Green' },
-        hex: '#10b981',
-        image: '/assets/aistudio/image_a3310f9f.png',
-      },
-      {
         name: { fr: 'Noir', ar: 'أسود', en: 'Black' },
         hex: '#09090b',
         image: '/assets/aistudio/image_76dfff24.png',
+        inStock: true,
+      },
+      {
+        name: { fr: 'Vert Émeraude', ar: 'أخضر زمردي', en: 'Emerald Green' },
+        hex: '#10b981',
+        inStock: false,
       },
     ],
     description: {
-      fr: 'Gilet sans manches Nike Dri-FIT léger et sportif (Vert Émeraude ou Noir), disponible en taille L uniquement.',
-      ar: 'صديرية نايك دراي فت خفيفة ورياضية بدون أكمام (أخضر زمردي أو أسود)، متوفرة بمقاس L فقط.',
-      en: 'Lightweight quilted Nike Dri-FIT sleeveless vest available in Emerald Green and Black (Size L only).',
+      fr: 'Gilet sans manches Nike Dri-FIT léger et sportif. Coloris Noir disponible en taille L uniquement (Vert Émeraude épuisé).',
+      ar: 'صديرية نايك دراي فت خفيفة ورياضية بدون أكمام. اللون الأسود متوفر بمقاس L فقط (الأخضر الزمردي نفذت كميته).',
+      en: 'Lightweight quilted Nike Dri-FIT sleeveless vest. Black available in Size L only (Emerald Green sold out).',
     },
     features: {
-      fr: ['Technologie légère Dri-FIT isolante', 'Disponible en Vert Émeraude & Noir', 'Taille unique disponible : L'],
-      ar: ['تقنية دراي فت خفيفة وعازلة', 'متوفر بالأخضر الزمردي والأسود', 'المقاس المتوفر: L فقط'],
-      en: ['Lightweight Dri-FIT insulation', 'Available in Emerald Green & Black', 'Available exclusively in Size L'],
+      fr: ['Technologie légère Dri-FIT isolante', 'Noir en stock (Vert Émeraude épuisé)', 'Taille unique disponible : L'],
+      ar: ['تقنية دراي فت خفيفة وعازلة', 'الأسود متوفر (الأخضر نفذت كميته)', 'المقاس المتوفر: L فقط'],
+      en: ['Lightweight Dri-FIT insulation', 'Black in stock (Emerald Green sold out)', 'Available exclusively in Size L'],
     },
   },
   {
@@ -359,7 +359,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       '/assets/aistudio/image_a096323b.png',
     ],
     isNewDrop: true,
-    inStock: true,
+    inStock: false,
     sizes: ['M', '2XL'],
     colors: [
       {

@@ -25,14 +25,19 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const galleryImages =
     product.images && product.images.length > 0 ? product.images : [product.image];
 
+  const defaultAvailableColor =
+    product.colors.find((c) => c.inStock !== false) || product.colors[0];
+
   const [selectedSize, setSelectedSize] = useState<string>(product.sizes[0] || 'M');
   const [selectedColorHex, setSelectedColorHex] = useState<string>(
-    product.colors[0]?.hex || '#09090b'
+    defaultAvailableColor?.hex || '#09090b'
   );
   const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
   const [isColorPinned, setIsColorPinned] = useState<boolean>(false);
   const [isAddedRecently, setIsAddedRecently] = useState<boolean>(false);
   const [imageError, setImageError] = useState<boolean>(false);
+
+  const isProductSoldOut = !product.inStock;
 
   // Smooth continuous sliding for Moncler Vest & Nike Running Division Spider products
   useEffect(() => {
@@ -80,14 +85,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     }
   };
 
+  const activeColorObj =
+    product.colors.find((c) => c.hex === selectedColorHex) || product.colors[0];
+
+  const isSelectionUnavailable =
+    isProductSoldOut || activeColorObj?.inStock === false;
+
   const handleQuickAdd = () => {
+    if (isSelectionUnavailable) return;
     onAddToCart(product, selectedSize, selectedColorHex);
     setIsAddedRecently(true);
     setTimeout(() => setIsAddedRecently(false), 1500);
   };
-
-  const activeColorObj =
-    product.colors.find((c) => c.hex === selectedColorHex) || product.colors[0];
 
   return (
     <article
@@ -133,7 +142,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     onError={() => setImageError(true)}
                     referrerPolicy="no-referrer"
                     loading="lazy"
-                    className="w-full h-full object-contain object-center group-hover:scale-[1.03] transition-transform duration-300 ease-out"
+                    className={`w-full h-full object-contain object-center group-hover:scale-[1.03] transition-transform duration-300 ease-out ${
+                      isProductSoldOut ? 'opacity-55 grayscale-[45%]' : ''
+                    }`}
                   />
                 </div>
               ))}
@@ -145,7 +156,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               onError={() => setImageError(true)}
               referrerPolicy="no-referrer"
               loading="lazy"
-              className="w-full h-full object-contain object-center group-hover:scale-[1.03] transition-transform duration-300 ease-out"
+              className={`w-full h-full object-contain object-center group-hover:scale-[1.03] transition-transform duration-300 ease-out ${
+                isProductSoldOut ? 'opacity-55 grayscale-[45%]' : ''
+              }`}
             />
           )
         ) : (
@@ -158,6 +171,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               style={{ color: colorway.dotColor }}
             >
               Casawi Running
+            </span>
+          </div>
+        )}
+
+        {/* Sold Out Overlay */}
+        {isProductSoldOut && (
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-zinc-950/25">
+            <span className="px-3.5 py-1.5 rounded-md bg-zinc-950/90 text-white border border-white/20 text-[11px] sm:text-xs font-mono font-extrabold uppercase tracking-widest shadow-lg">
+              {t.catalog.soldOut}
             </span>
           </div>
         )}
@@ -206,8 +228,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <span className="font-mono uppercase tracking-wider font-semibold truncate">
               {product.brand}
             </span>
-            <span className="hidden sm:inline text-[11px] font-mono shrink-0">
-              {t.catalog.inStock}
+            <span
+              className={`hidden sm:inline text-[11px] font-mono shrink-0 ${
+                isProductSoldOut ? 'text-rose-500 font-bold uppercase' : ''
+              }`}
+            >
+              {isProductSoldOut ? t.catalog.soldOut : t.catalog.inStock}
             </span>
           </div>
 
@@ -254,25 +280,39 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {product.colors.length > 1 && (
             <div className="flex flex-wrap items-center gap-1.5">
               {product.colors.map((colorOpt) => {
-                const isColorSelected = selectedColorHex === colorOpt.hex;
+                const isColorSoldOut = colorOpt.inStock === false;
+                const isColorSelected = !isColorSoldOut && selectedColorHex === colorOpt.hex;
                 return (
                   <button
                     key={colorOpt.hex}
                     type="button"
+                    disabled={isColorSoldOut || isProductSoldOut}
                     onClick={() => handleSelectColor(colorOpt.hex, colorOpt.image)}
-                    className={`px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-md text-[10px] sm:text-[11px] font-semibold flex items-center gap-1 border transition-all cursor-pointer ${
-                      isColorSelected
-                        ? 'border-[#2563EB] bg-[#2563EB]/15 text-[#2563EB]'
-                        : isDark
-                          ? 'border-white/[0.08] bg-white/[0.04] text-zinc-300 hover:border-white/25'
-                          : 'border-zinc-200 bg-zinc-100 text-zinc-700 hover:border-zinc-300'
+                    className={`px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-md text-[10px] sm:text-[11px] font-semibold flex items-center gap-1 border transition-all ${
+                      isColorSoldOut || isProductSoldOut
+                        ? isDark
+                          ? 'border-white/[0.06] bg-white/[0.02] text-zinc-500 opacity-60 cursor-not-allowed'
+                          : 'border-zinc-200 bg-zinc-100 text-zinc-400 opacity-70 cursor-not-allowed'
+                        : isColorSelected
+                          ? 'border-[#2563EB] bg-[#2563EB]/15 text-[#2563EB] cursor-pointer'
+                          : isDark
+                            ? 'border-white/[0.08] bg-white/[0.04] text-zinc-300 hover:border-white/25 cursor-pointer'
+                            : 'border-zinc-200 bg-zinc-100 text-zinc-700 hover:border-zinc-300 cursor-pointer'
                     }`}
+                    title={isColorSoldOut ? `${colorOpt.name[lang]} · ${t.catalog.soldOut}` : colorOpt.name[lang]}
                   >
                     <span
                       className="w-2.5 h-2.5 rounded-full border border-white/40 shrink-0"
                       style={{ backgroundColor: colorOpt.hex }}
                     />
-                    <span className="truncate">{colorOpt.name[lang]}</span>
+                    <span className={`truncate ${isColorSoldOut ? 'line-through' : ''}`}>
+                      {colorOpt.name[lang]}
+                    </span>
+                    {isColorSoldOut && (
+                      <span className="text-[9px] sm:text-[10px] font-mono uppercase text-rose-500 font-bold shrink-0">
+                        · {t.catalog.soldOut}
+                      </span>
+                    )}
                   </button>
                 );
               })}
@@ -282,18 +322,23 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {/* Size Selector (wraps cleanly on 2-column mobile screens) */}
           <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
             {product.sizes.map((size) => {
-              const isSelected = selectedSize === size;
+              const isSelected = !isProductSoldOut && selectedSize === size;
               return (
                 <button
                   key={size}
                   type="button"
+                  disabled={isProductSoldOut}
                   onClick={() => setSelectedSize(size)}
-                  className={`min-w-[26px] sm:min-w-8 h-6.5 sm:h-8 px-1.5 sm:px-2 text-[10px] sm:text-xs font-mono font-bold rounded-md flex items-center justify-center transition-all cursor-pointer ${
-                    isSelected
-                      ? 'text-white border'
-                      : isDark
-                        ? 'bg-white/[0.05] text-zinc-300 hover:text-white hover:bg-white/[0.1] border border-transparent'
-                        : 'bg-zinc-100 text-zinc-700 hover:text-zinc-950 hover:bg-zinc-200 border border-transparent'
+                  className={`min-w-[26px] sm:min-w-8 h-6.5 sm:h-8 px-1.5 sm:px-2 text-[10px] sm:text-xs font-mono font-bold rounded-md flex items-center justify-center transition-all ${
+                    isProductSoldOut
+                      ? isDark
+                        ? 'bg-white/[0.03] text-zinc-500 border border-white/[0.06] line-through opacity-60 cursor-not-allowed'
+                        : 'bg-zinc-100 text-zinc-400 border border-zinc-200 line-through opacity-75 cursor-not-allowed'
+                      : isSelected
+                        ? 'text-white border cursor-pointer'
+                        : isDark
+                          ? 'bg-white/[0.05] text-zinc-300 hover:text-white hover:bg-white/[0.1] border border-transparent cursor-pointer'
+                          : 'bg-zinc-100 text-zinc-700 hover:text-zinc-950 hover:bg-zinc-200 border border-transparent cursor-pointer'
                   }`}
                   style={
                     isSelected
@@ -304,7 +349,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                         }
                       : {}
                   }
-                  title={`Taille ${size}`}
+                  title={isProductSoldOut ? `${size} · ${t.catalog.soldOut}` : `Taille ${size}`}
                 >
                   {size}
                 </button>
@@ -315,19 +360,30 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {/* Add to Cart Button */}
           <button
             type="button"
+            disabled={isSelectionUnavailable}
             onClick={handleQuickAdd}
-            className="w-full py-2 sm:py-2.5 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-1.5 sm:gap-2 transition-all cursor-pointer active:scale-95 whitespace-nowrap"
+            className={`w-full py-2 sm:py-2.5 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-1.5 sm:gap-2 transition-all whitespace-nowrap ${
+              isSelectionUnavailable
+                ? isDark
+                  ? 'bg-white/[0.06] text-zinc-400 border border-white/[0.08] cursor-not-allowed'
+                  : 'bg-zinc-200 text-zinc-500 border border-zinc-300 cursor-not-allowed'
+                : 'cursor-pointer active:scale-95'
+            }`}
             style={
-              isAddedRecently
-                ? { backgroundColor: '#10B981', color: '#000000' }
-                : {
-                    backgroundColor: colorway.accent,
-                    color: colorway.accentText,
-                    boxShadow: `0 2px 10px ${colorway.glow}`,
-                  }
+              isSelectionUnavailable
+                ? undefined
+                : isAddedRecently
+                  ? { backgroundColor: '#10B981', color: '#000000' }
+                  : {
+                      backgroundColor: colorway.accent,
+                      color: colorway.accentText,
+                      boxShadow: `0 2px 10px ${colorway.glow}`,
+                    }
             }
           >
-            {isAddedRecently ? (
+            {isSelectionUnavailable ? (
+              <span className="truncate">{t.catalog.soldOut}</span>
+            ) : isAddedRecently ? (
               <>
                 <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[3] shrink-0" />
                 <span className="truncate">{t.catalog.addedToCart}</span>
@@ -337,7 +393,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 <span className="truncate">
                   {t.catalog.addToCart}
-                  {product.colors.length > 1 && activeColorObj
+                  {product.colors.filter((c) => c.inStock !== false).length > 1 && activeColorObj
                     ? ` · ${activeColorObj.name[lang]}`
                     : ''}
                 </span>

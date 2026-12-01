@@ -32,6 +32,7 @@ export const TRANSLATIONS: Record<Language, {
     subtitle: string;
     filterAll: string;
     inStock: string;
+    soldOut: string;
     newDrop: string;
     priceMAD: string;
     selectSize: string;
@@ -164,6 +165,7 @@ export const TRANSLATIONS: Record<Language, {
       subtitle: 'Sélection limitée streetwear et sportswear haute qualité',
       filterAll: 'Tous les articles',
       inStock: 'En Stock',
+      soldOut: 'Épuisé',
       newDrop: 'Nouveau Drop',
       priceMAD: 'MAD',
       selectSize: 'Choisir la taille',
@@ -296,6 +298,7 @@ export const TRANSLATIONS: Record<Language, {
       subtitle: 'إصدارات محدودة من أرقى قطع الستريت وير والملابس الرياضية',
       filterAll: 'الكل',
       inStock: 'متوفر حالياً',
+      soldOut: 'نفذت الكمية',
       newDrop: 'إصدار جديد',
       priceMAD: 'درهم',
       selectSize: 'اختر المقاس',
@@ -428,6 +431,7 @@ export const TRANSLATIONS: Record<Language, {
       subtitle: 'Limited release high-grade streetwear & sportswear',
       filterAll: 'All Products',
       inStock: 'In Stock',
+      soldOut: 'Sold Out',
       newDrop: 'New Drop',
       priceMAD: 'MAD',
       selectSize: 'Select Size',

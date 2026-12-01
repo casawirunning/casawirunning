@@ -18,6 +18,7 @@ export interface ProductColor {
   name: LocalizedText;
   hex: string;
   image?: string;
+  inStock?: boolean;
 }
 
 export interface Product {

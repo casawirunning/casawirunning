@@ -75,7 +75,9 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
         ? initialImageIndex
         : 0
     );
-    setSelectedColorHex(initialColorHex || product.colors[0]?.hex || '#09090b');
+    const defaultAvailColor =
+      product.colors.find((c) => c.inStock !== false) || product.colors[0];
+    setSelectedColorHex(initialColorHex || defaultAvailColor?.hex || '#09090b');
     setSelectedSize(product.sizes[0] || 'M');
     setZoom(1);
     setPan({ x: 0, y: 0 });
@@ -182,6 +184,9 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
 
   const activeColorObj =
     product.colors.find((c) => c.hex === selectedColorHex) || product.colors[0];
+  const isProductSoldOut = !product.inStock;
+  const isSelectionUnavailable =
+    isProductSoldOut || activeColorObj?.inStock === false;
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
@@ -255,6 +260,7 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
   };
 
   const handleModalAddToCart = () => {
+    if (isSelectionUnavailable) return;
     onAddToCart(product, selectedSize, selectedColorHex);
     setIsAddedRecently(true);
     setTimeout(() => setIsAddedRecently(false), 1500);
@@ -290,6 +296,9 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
                   {' '}
                   · {t.productModal.angleLabel} {activeIndex + 1}/{galleryImages.length}
                 </span>
+              )}
+              {isProductSoldOut && (
+                <span className="text-rose-500"> · {t.catalog.soldOut}</span>
               )}
             </span>
             <h2 className="text-sm sm:text-base font-bold font-display truncate">
@@ -533,25 +542,36 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
             {product.colors.length > 1 && (
               <div className="flex items-center gap-1.5">
                 {product.colors.map((c) => {
-                  const isActiveColor = c.hex === selectedColorHex;
+                  const isColorSoldOut = c.inStock === false;
+                  const isActiveColor = !isColorSoldOut && c.hex === selectedColorHex;
                   return (
                     <button
                       key={c.hex}
                       type="button"
+                      disabled={isColorSoldOut || isProductSoldOut}
                       onClick={() => handleColorPick(c.hex, c.image)}
-                      className={`px-2 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1.5 border transition-all cursor-pointer ${
-                        isActiveColor
-                          ? 'border-[#2563EB] bg-[#2563EB]/15 text-[#2563EB]'
-                          : isDark
-                            ? 'border-white/10 bg-white/[0.04] text-zinc-300 hover:border-white/25'
-                            : 'border-zinc-300 bg-zinc-100 text-zinc-700 hover:border-zinc-400'
+                      className={`px-2 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1.5 border transition-all ${
+                        isColorSoldOut || isProductSoldOut
+                          ? isDark
+                            ? 'border-white/5 bg-white/[0.02] text-zinc-500 opacity-60 cursor-not-allowed'
+                            : 'border-zinc-200 bg-zinc-100 text-zinc-400 opacity-70 cursor-not-allowed'
+                          : isActiveColor
+                            ? 'border-[#2563EB] bg-[#2563EB]/15 text-[#2563EB] cursor-pointer'
+                            : isDark
+                              ? 'border-white/10 bg-white/[0.04] text-zinc-300 hover:border-white/25 cursor-pointer'
+                              : 'border-zinc-300 bg-zinc-100 text-zinc-700 hover:border-zinc-400 cursor-pointer'
                       }`}
                     >
                       <span
                         className="w-2.5 h-2.5 rounded-full border border-white/40 shrink-0"
                         style={{ backgroundColor: c.hex }}
                       />
-                      <span>{c.name[lang]}</span>
+                      <span className={isColorSoldOut ? 'line-through' : ''}>{c.name[lang]}</span>
+                      {isColorSoldOut && (
+                        <span className="text-[10px] font-mono uppercase text-rose-500 font-bold">
+                          · {t.catalog.soldOut}
+                        </span>
+                      )}
                     </button>
                   );
                 })}
@@ -561,18 +581,23 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
             {/* Sizes */}
             <div className="flex flex-wrap items-center gap-1.5">
               {product.sizes.map((size) => {
-                const isSelected = selectedSize === size;
+                const isSelected = !isProductSoldOut && selectedSize === size;
                 return (
                   <button
                     key={size}
                     type="button"
+                    disabled={isProductSoldOut}
                     onClick={() => setSelectedSize(size)}
-                    className={`min-w-8 h-8 px-2 text-xs font-mono font-bold rounded-md flex items-center justify-center transition-all cursor-pointer ${
-                      isSelected
-                        ? 'text-white border'
-                        : isDark
-                          ? 'bg-white/[0.06] text-zinc-300 hover:text-white border border-transparent'
-                          : 'bg-zinc-100 text-zinc-700 hover:text-zinc-950 border border-transparent'
+                    className={`min-w-8 h-8 px-2 text-xs font-mono font-bold rounded-md flex items-center justify-center transition-all ${
+                      isProductSoldOut
+                        ? isDark
+                          ? 'bg-white/[0.03] text-zinc-500 border border-white/[0.06] line-through opacity-60 cursor-not-allowed'
+                          : 'bg-zinc-100 text-zinc-400 border border-zinc-200 line-through opacity-75 cursor-not-allowed'
+                        : isSelected
+                          ? 'text-white border cursor-pointer'
+                          : isDark
+                            ? 'bg-white/[0.06] text-zinc-300 hover:text-white border border-transparent cursor-pointer'
+                            : 'bg-zinc-100 text-zinc-700 hover:text-zinc-950 border border-transparent cursor-pointer'
                     }`}
                     style={
                       isSelected
@@ -594,19 +619,30 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
           {/* Add to Cart Action */}
           <button
             type="button"
+            disabled={isSelectionUnavailable}
             onClick={handleModalAddToCart}
-            className="w-full sm:w-auto py-2.5 px-5 rounded-lg text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
+            className={`w-full sm:w-auto py-2.5 px-5 rounded-lg text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-2 transition-all whitespace-nowrap shrink-0 ${
+              isSelectionUnavailable
+                ? isDark
+                  ? 'bg-white/[0.06] text-zinc-400 border border-white/[0.08] cursor-not-allowed'
+                  : 'bg-zinc-200 text-zinc-500 border border-zinc-300 cursor-not-allowed'
+                : 'cursor-pointer active:scale-95'
+            }`}
             style={
-              isAddedRecently
-                ? { backgroundColor: '#10B981', color: '#000000' }
-                : {
-                    backgroundColor: colorway.accent,
-                    color: colorway.accentText,
-                    boxShadow: `0 2px 12px ${colorway.glow}`,
-                  }
+              isSelectionUnavailable
+                ? undefined
+                : isAddedRecently
+                  ? { backgroundColor: '#10B981', color: '#000000' }
+                  : {
+                      backgroundColor: colorway.accent,
+                      color: colorway.accentText,
+                      boxShadow: `0 2px 12px ${colorway.glow}`,
+                    }
             }
           >
-            {isAddedRecently ? (
+            {isSelectionUnavailable ? (
+              <span>{t.catalog.soldOut}</span>
+            ) : isAddedRecently ? (
               <>
                 <Check className="w-4 h-4 stroke-[3]" />
                 <span>{t.catalog.addedToCart}</span>
@@ -616,7 +652,7 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
                 <ShoppingBag className="w-4 h-4" />
                 <span>
                   {t.catalog.addToCart}
-                  {activeColorObj && product.colors.length > 1
+                  {activeColorObj && product.colors.filter((c) => c.inStock !== false).length > 1
                     ? ` · ${activeColorObj.name[lang]}`
                     : ''}
                 </span>
