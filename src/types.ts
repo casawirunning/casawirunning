@@ -31,6 +31,8 @@ export interface Product {
   image: string;
   images?: string[];
   autoSwitchImages?: boolean;
+  autoSwitchIntervalMs?: number;
+  autoSwitchDelayMs?: number;
   badge?: LocalizedText;
   isNewDrop?: boolean;
   inStock: boolean;

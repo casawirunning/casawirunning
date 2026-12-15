@@ -91,6 +91,7 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
     if (!product || !isSliding || galleryImages.length <= 1 || zoom > 1 || isDragging) {
       return;
     }
+    const intervalMs = product.autoSwitchIntervalMs ?? 3000;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => {
         const nextIdx = (prev + 1) % galleryImages.length;
@@ -101,7 +102,7 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
         }
         return nextIdx;
       });
-    }, 3000);
+    }, intervalMs);
     return () => window.clearInterval(timer);
   }, [product, isSliding, galleryImages, zoom, isDragging]);
 

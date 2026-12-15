@@ -39,14 +39,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
   const isProductSoldOut = !product.inStock;
 
-  // Smooth continuous sliding for Moncler Vest & Nike Running Division Spider products
+  // Smooth continuous sliding for products with autoSwitchImages (supports staggered start delays)
   useEffect(() => {
     if (!product.autoSwitchImages || galleryImages.length <= 1 || isColorPinned) {
       return;
     }
 
-    const intervalMs = product.colors.length > 1 ? 4000 : 3200;
-    const timer = window.setInterval(() => {
+    const intervalMs = product.autoSwitchIntervalMs ?? (product.colors.length > 1 ? 4000 : 3200);
+    const delayMs = product.autoSwitchDelayMs ?? 0;
+
+    const advanceSlide = () => {
       setActiveImageIndex((prev) => {
         const nextIdx = (prev + 1) % galleryImages.length;
         const nextImg = galleryImages[nextIdx];
@@ -56,10 +58,30 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         }
         return nextIdx;
       });
-    }, intervalMs);
+    };
 
-    return () => window.clearInterval(timer);
-  }, [product.autoSwitchImages, product.colors, galleryImages, isColorPinned]);
+    let intervalId: number | undefined;
+    const delayTimerId = window.setTimeout(() => {
+      if (delayMs > 0) {
+        advanceSlide();
+      }
+      intervalId = window.setInterval(advanceSlide, intervalMs);
+    }, delayMs);
+
+    return () => {
+      window.clearTimeout(delayTimerId);
+      if (intervalId !== undefined) {
+        window.clearInterval(intervalId);
+      }
+    };
+  }, [
+    product.autoSwitchImages,
+    product.autoSwitchIntervalMs,
+    product.autoSwitchDelayMs,
+    product.colors,
+    galleryImages,
+    isColorPinned,
+  ]);
 
   const handleSelectColor = (hex: string, colorImage?: string) => {
     setSelectedColorHex(hex);
