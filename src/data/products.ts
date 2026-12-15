@@ -33,7 +33,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'nike-nocta-tech-fleece-white',
-    name: 'Nike x NOCTA Tech Fleece Tracksuit – White & Grey',
+    name: 'Nike x NOCTA Tech – Grey',
     brand: 'Nike x NOCTA',
     category: 'hoodies',
     priceMAD: 400,
@@ -67,7 +67,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'nike-nocta-tech-fleece-black',
-    name: 'Nike x NOCTA Tech Fleece Tracksuit – Noir & Or',
+    name: 'Nike x NOCTA Tech – Black',
     brand: 'Nike x NOCTA',
     category: 'hoodies',
     priceMAD: 400,
