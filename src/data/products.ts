@@ -12,7 +12,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isNewDrop: true,
     inStock: true,
     freeShipping: true,
-    sizes: ['L', 'XL', '2XL'],
+    sizes: ['M', 'L', 'XL', '2XL'],
     colors: [
       {
         name: { fr: 'Noir Brillant', ar: 'أسود لامع', en: 'Shiny Black' },
@@ -21,14 +21,14 @@ export const INITIAL_PRODUCTS: Product[] = [
       },
     ],
     description: {
-      fr: 'Doudoune sans manches Moncler noir brillant avec capuche intégrée. Livraison gratuite partout au Maroc (tailles L, XL, 2XL).',
-      ar: 'صديرية مونكلير منفوخة باللون الأسود اللامع مع غطاء رأس. توصيل مجاني لجميع مدن المغرب (المقاسات L، XL، 2XL).',
-      en: 'Moncler shiny black hooded puffer vest with free nationwide delivery in Morocco (Sizes L, XL, 2XL).',
+      fr: 'Doudoune sans manches Moncler noir brillant avec capuche intégrée. Livraison gratuite partout au Maroc (tailles M, L, XL, 2XL).',
+      ar: 'صديرية مونكلير منفوخة باللون الأسود اللامع مع غطاء رأس. توصيل مجاني لجميع مدن المغرب (المقاسات M، L، XL، 2XL).',
+      en: 'Moncler shiny black hooded puffer vest with free nationwide delivery in Morocco (Sizes M, L, XL, 2XL).',
     },
     features: {
-      fr: ['Finition nylon laqué brillant', 'Livraison gratuite incluse', 'Tailles disponibles : L, XL, 2XL'],
-      ar: ['خامة نايلون لامعة مقاومة', 'توصيل مجاني مشمول', 'المقاسات المتوفرة: L و XL و 2XL'],
-      en: ['Glossy lacquered nylon shell', 'Free delivery included', 'Available sizes: L, XL, 2XL'],
+      fr: ['Finition nylon laqué brillant', 'Livraison gratuite incluse', 'Tailles disponibles : M, L, XL, 2XL'],
+      ar: ['خامة نايلون لامعة مقاومة', 'توصيل مجاني مشمول', 'المقاسات المتوفرة: M، L، XL، 2XL'],
+      en: ['Glossy lacquered nylon shell', 'Free delivery included', 'Available sizes: M, L, XL, 2XL'],
     },
   },
   {
@@ -159,37 +159,6 @@ export const INITIAL_PRODUCTS: Product[] = [
       fr: ['Tissu coupe-vent léger', 'Veste zippée blanche à capuche', 'Jogger noir taille élastique'],
       ar: ['قماش خفيف مقاوم للرياح', 'سترة بيضاء بسحاب وغطاء رأس', 'سروال أسود بخصر مطاطي'],
       en: ['Lightweight wind-resistant shell', 'White full-zip hooded jacket', 'Black drawcord waist joggers'],
-    },
-  },
-  {
-    id: 'nike-phenom-elite-running-pants',
-    name: 'Nike Phenom Elite – Pantalon de Running Noir Homme | Collection Sport 🔥',
-    brand: 'Nike Running',
-    category: 'pants',
-    priceMAD: 450,
-    image: '/assets/aistudio/image_6073d8bf.png',
-    images: [
-      '/assets/aistudio/image_6073d8bf.png',
-      '/assets/aistudio/image_38b0b13f.png',
-    ],
-    isNewDrop: true,
-    inStock: true,
-    sizes: ['XL', '2XL'],
-    colors: [
-      {
-        name: { fr: 'Noir Réfléchissant', ar: 'أسود عاكس', en: 'Reflective Black' },
-        hex: '#18181b',
-      },
-    ],
-    description: {
-      fr: 'Pantalon de running Nike Phenom Elite noir avec bandes réfléchissantes et fermetures zippées aux chevilles (tailles XL et 2XL).',
-      ar: 'سروال الجري نايك فينوم إيليت أسود بأشرطة عاكسة للضوء وسحابات في الجيوب والكاحل (المقاسات XL و 2XL).',
-      en: 'Nike Phenom Elite black running pants with reflective calf strips, zip pockets, and ankle zippers (Sizes XL & 2XL).',
-    },
-    features: {
-      fr: ['Bandes réfléchissantes de nuit', 'Poches zippées sécurisées', 'Tailles disponibles : XL et 2XL'],
-      ar: ['أشرطة عاكسة للجري الليلي', 'جيوب آمنة بسحاب', 'المقاسات المتوفرة: XL و 2XL'],
-      en: ['High-visibility reflective strips', 'Secure zip side pockets', 'Available sizes: XL & 2XL'],
     },
   },
   {
@@ -443,6 +412,37 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
 
   // Sold-out items kept cleanly at the end of the catalog
+  {
+    id: 'nike-phenom-elite-running-pants',
+    name: 'Nike Phenom Elite – Pantalon de Running Noir Homme | Collection Sport 🔥',
+    brand: 'Nike Running',
+    category: 'pants',
+    priceMAD: 450,
+    image: '/assets/aistudio/image_6073d8bf.png',
+    images: [
+      '/assets/aistudio/image_6073d8bf.png',
+      '/assets/aistudio/image_38b0b13f.png',
+    ],
+    isNewDrop: true,
+    inStock: false,
+    sizes: ['XL', '2XL'],
+    colors: [
+      {
+        name: { fr: 'Noir Réfléchissant', ar: 'أسود عاكس', en: 'Reflective Black' },
+        hex: '#18181b',
+      },
+    ],
+    description: {
+      fr: 'Pantalon de running Nike Phenom Elite noir avec bandes réfléchissantes et fermetures zippées aux chevilles (tailles XL et 2XL).',
+      ar: 'سروال الجري نايك فينوم إيليت أسود بأشرطة عاكسة للضوء وسحابات في الجيوب والكاحل (المقاسات XL و 2XL).',
+      en: 'Nike Phenom Elite black running pants with reflective calf strips, zip pockets, and ankle zippers (Sizes XL & 2XL).',
+    },
+    features: {
+      fr: ['Bandes réfléchissantes de nuit', 'Poches zippées sécurisées', 'Tailles disponibles : XL et 2XL'],
+      ar: ['أشرطة عاكسة للجري الليلي', 'جيوب آمنة بسحاب', 'المقاسات المتوفرة: XL و 2XL'],
+      en: ['High-visibility reflective strips', 'Secure zip side pockets', 'Available sizes: XL & 2XL'],
+    },
+  },
   {
     id: 'nike-neon-green-black-tracksuit',
     name: 'Nike Neon Green & Black Tracksuit – Dri-FIT ⚡',
