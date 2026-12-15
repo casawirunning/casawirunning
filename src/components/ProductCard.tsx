@@ -247,7 +247,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </h3>
 
           {/* Price in MAD (Tabular Figures) */}
-          <div className="flex items-baseline gap-1.5 mt-1.5 sm:mt-2">
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mt-1.5 sm:mt-2">
             <span
               className={`text-sm sm:text-xl font-extrabold font-mono tabular-nums ${
                 isDark ? 'text-white' : 'text-zinc-950'
@@ -265,6 +265,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             {product.originalPriceMAD && (
               <span className="text-[10px] sm:text-xs text-zinc-400 line-through font-mono tabular-nums">
                 {product.originalPriceMAD.toLocaleString()} {t.catalog.priceMAD}
+              </span>
+            )}
+            {product.freeShipping && !isProductSoldOut && (
+              <span className="text-[10px] sm:text-xs font-mono font-bold text-emerald-500">
+                · {t.catalog.freeShipping}
               </span>
             )}
           </div>

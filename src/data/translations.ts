@@ -33,6 +33,7 @@ export const TRANSLATIONS: Record<Language, {
     filterAll: string;
     inStock: string;
     soldOut: string;
+    freeShipping: string;
     newDrop: string;
     priceMAD: string;
     selectSize: string;
@@ -166,6 +167,7 @@ export const TRANSLATIONS: Record<Language, {
       filterAll: 'Tous les articles',
       inStock: 'En Stock',
       soldOut: 'Épuisé',
+      freeShipping: 'Livraison Gratuite',
       newDrop: 'Nouveau Drop',
       priceMAD: 'MAD',
       selectSize: 'Choisir la taille',
@@ -299,6 +301,7 @@ export const TRANSLATIONS: Record<Language, {
       filterAll: 'الكل',
       inStock: 'متوفر حالياً',
       soldOut: 'نفذت الكمية',
+      freeShipping: 'توصيل مجاني',
       newDrop: 'إصدار جديد',
       priceMAD: 'درهم',
       selectSize: 'اختر المقاس',
@@ -432,6 +435,7 @@ export const TRANSLATIONS: Record<Language, {
       filterAll: 'All Products',
       inStock: 'In Stock',
       soldOut: 'Sold Out',
+      freeShipping: 'Free Delivery',
       newDrop: 'New Drop',
       priceMAD: 'MAD',
       selectSize: 'Select Size',

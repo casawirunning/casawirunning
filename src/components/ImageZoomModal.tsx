@@ -531,12 +531,19 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
         >
           <div className="flex flex-wrap items-center gap-3 sm:gap-5">
             {/* Price */}
-            <span className="text-lg sm:text-xl font-extrabold font-mono tabular-nums">
-              {product.priceMAD.toLocaleString()}{' '}
-              <span className={`text-xs font-sans font-semibold ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-                {t.catalog.priceMAD}
+            <div className="flex items-baseline gap-2">
+              <span className="text-lg sm:text-xl font-extrabold font-mono tabular-nums">
+                {product.priceMAD.toLocaleString()}{' '}
+                <span className={`text-xs font-sans font-semibold ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                  {t.catalog.priceMAD}
+                </span>
               </span>
-            </span>
+              {product.freeShipping && !isProductSoldOut && (
+                <span className="text-xs font-mono font-bold text-emerald-500">
+                  · {t.catalog.freeShipping}
+                </span>
+              )}
+            </div>
 
             {/* Color Picker (for multi-color items) */}
             {product.colors.length > 1 && (

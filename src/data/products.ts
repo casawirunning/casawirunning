@@ -3,40 +3,122 @@ import { Product } from '../types';
 export const INITIAL_PRODUCTS: Product[] = [
   {
     id: 'moncler-black-puffer-vest',
-    name: 'Moncler Shiny Puffer Vest with Hood (Black & Blue)',
+    name: 'Moncler Black Shiny Puffer Vest with Hood',
     brand: 'Moncler',
     category: 'jackets',
     priceMAD: 300,
     image: '/assets/aistudio/image_6f0b1a9e.png',
-    images: [
-      '/assets/aistudio/image_6f0b1a9e.png',
-      '/assets/aistudio/image_c5311ddd.png',
-    ],
-    autoSwitchImages: true,
+    images: ['/assets/aistudio/image_6f0b1a9e.png'],
     isNewDrop: true,
     inStock: true,
-    sizes: ['S', 'M', 'L', 'XL', '2XL'],
+    freeShipping: true,
+    sizes: ['L', 'XL', '2XL'],
     colors: [
       {
         name: { fr: 'Noir Brillant', ar: 'أسود لامع', en: 'Shiny Black' },
         hex: '#09090b',
         image: '/assets/aistudio/image_6f0b1a9e.png',
       },
+    ],
+    description: {
+      fr: 'Doudoune sans manches Moncler noir brillant avec capuche intégrée. Livraison gratuite partout au Maroc (tailles L, XL, 2XL).',
+      ar: 'صديرية مونكلير منفوخة باللون الأسود اللامع مع غطاء رأس. توصيل مجاني لجميع مدن المغرب (المقاسات L، XL، 2XL).',
+      en: 'Moncler shiny black hooded puffer vest with free nationwide delivery in Morocco (Sizes L, XL, 2XL).',
+    },
+    features: {
+      fr: ['Finition nylon laqué brillant', 'Livraison gratuite incluse', 'Tailles disponibles : L, XL, 2XL'],
+      ar: ['خامة نايلون لامعة مقاومة', 'توصيل مجاني مشمول', 'المقاسات المتوفرة: L و XL و 2XL'],
+      en: ['Glossy lacquered nylon shell', 'Free delivery included', 'Available sizes: L, XL, 2XL'],
+    },
+  },
+  {
+    id: 'nike-nocta-tech-fleece-white',
+    name: 'Nike x NOCTA Tech Fleece Tracksuit – White & Grey',
+    brand: 'Nike x NOCTA',
+    category: 'hoodies',
+    priceMAD: 400,
+    image: '/assets/aistudio/image_934a87f7.png',
+    images: [
+      '/assets/aistudio/image_934a87f7.png',
+      '/assets/aistudio/image_81b48889.png',
+    ],
+    isNewDrop: true,
+    inStock: true,
+    sizes: ['S', 'M', 'L', 'XL'],
+    colors: [
       {
-        name: { fr: 'Bleu Brillant', ar: 'أزرق لامع', en: 'Shiny Blue' },
-        hex: '#2563eb',
-        image: '/assets/aistudio/image_c5311ddd.png',
+        name: { fr: 'Blanc / Gris', ar: 'أبيض / رمادي', en: 'White / Grey' },
+        hex: '#d4d4d8',
       },
     ],
     description: {
-      fr: 'Doudoune sans manches Moncler finition laquée brillante (Noir ou Bleu) avec capuche intégrée. Légère, chaude et coupe streetwear premium.',
-      ar: 'صديرية مونكلير منفوخة بلمعة فاخرة (أسود أو أزرق) مع غطاء رأس. خفيفة ودافئة بتصميم ستريت وير عصري.',
-      en: 'Moncler shiny hooded puffer vest available in Glossy Black and Glossy Blue. Lightweight warmth with a sleek urban silhouette.',
+      fr: 'Ensemble complet Nike x NOCTA Tech Fleece coloris blanc gris chiné avec détails C.L. / A.W.R. et poches zippées signature.',
+      ar: 'طقم نايك × نوكتا تك فليس كامل باللون الأبيض والرمادي مع تفاصيل C.L. و A.W.R. وجيوب بسحاب.',
+      en: 'Full Nike x NOCTA Tech Fleece tracksuit in crisp heather grey-white with signature C.L. / A.W.R. branding and bonded zip pockets.',
     },
     features: {
-      fr: ['Finition nylon laqué brillant', 'Capuche ajustable', 'Poches latérales zippées'],
-      ar: ['خامة نايلون لامعة مقاومة', 'غطاء رأس مريح', 'جيوب جانبية بسحاب'],
-      en: ['Glossy lacquered nylon shell', 'Adjustable hood', 'Zippered side pockets'],
+      fr: ['Collaboration Nike x NOCTA Tech Fleece', 'Détails C.L., A.W.R. & logo trident dos', 'Tailles homme : S, M, L, XL'],
+      ar: ['إصدار نايك × نوكتا تك فليس', 'تفاصيل C.L. و A.W.R. وشعار خلفي', 'مقاسات رجالية: S، M، L، XL'],
+      en: ['Nike x NOCTA Tech Fleece edition', 'Signature C.L., A.W.R. & back crest', 'Men’s sizes: S, M, L, XL'],
+    },
+  },
+  {
+    id: 'nike-nocta-tech-fleece-black',
+    name: 'Nike x NOCTA Tech Fleece Tracksuit – Noir & Or',
+    brand: 'Nike x NOCTA',
+    category: 'hoodies',
+    priceMAD: 400,
+    image: '/assets/aistudio/image_62f92088.png',
+    images: [
+      '/assets/aistudio/image_62f92088.png',
+      '/assets/aistudio/image_f65e1f91.png',
+    ],
+    isNewDrop: true,
+    inStock: true,
+    sizes: ['S', 'M', 'L', 'XL'],
+    colors: [
+      {
+        name: { fr: 'Noir & Or', ar: 'أسود وذهبي', en: 'Black & Gold' },
+        hex: '#09090b',
+      },
+    ],
+    description: {
+      fr: 'Ensemble complet Nike x NOCTA Tech Fleece noir avec Swoosh et inscriptions dorées C.L. / A.W.R., veste à capuche et pantalon jogger.',
+      ar: 'طقم نايك × نوكتا تك فليس أسود كامل مع شعار ذهبي وتفاصيل C.L. و A.W.R.، سترة بغطاء رأس وسروال.',
+      en: 'Full black Nike x NOCTA Tech Fleece tracksuit with gold Swoosh, C.L. / A.W.R. prints, zip hoodie, and matching joggers.',
+    },
+    features: {
+      fr: ['Collaboration Nike x NOCTA noir & or', 'Poches zippées thermocollées', 'Tailles homme : S, M, L, XL'],
+      ar: ['تعاون نايك × نوكتا أسود وذهبي', 'جيوب بسحاب محكمة', 'مقاسات رجالية: S، M، L، XL'],
+      en: ['Black & gold Nike x NOCTA styling', 'Bonded zip pocket hardware', 'Men’s sizes: S, M, L, XL'],
+    },
+  },
+  {
+    id: 'short-burberry',
+    name: 'Short Burberry Check',
+    brand: 'Burberry',
+    category: 'pants',
+    priceMAD: 149,
+    image: '/assets/aistudio/image_7ef78626.png',
+    images: ['/assets/aistudio/image_7ef78626.png'],
+    isNewDrop: true,
+    inStock: true,
+    sizes: ['S', 'M'],
+    colors: [
+      {
+        name: { fr: 'Beige Tartan', ar: 'بيج مربعات', en: 'Archive Beige Check' },
+        hex: '#d6b892',
+      },
+    ],
+    description: {
+      fr: 'Short Burberry à carreaux iconiques beige, noir et rouge avec taille élastique et cordon de serrage (tailles S et M).',
+      ar: 'شورت بربري بنقشة المربعات الكلاسيكية باللون البيج والأسود والأحمر مع خصر مطاطي (المقاسات S و M).',
+      en: 'Iconic check Burberry shorts in archive beige, black, and red with elastic drawstring waistband (Sizes S & M).',
+    },
+    features: {
+      fr: ['Motif à carreaux classique', 'Taille élastique avec cordon noir', 'Tailles disponibles : S et M'],
+      ar: ['نقشة مربعات كلاسيكية أنيقة', 'خصر مطاطي مع حبل شد أسود', 'المقاسات المتوفرة: S و M'],
+      en: ['Signature archive check pattern', 'Elastic drawcord waistband', 'Available sizes: S and M'],
     },
   },
   {
@@ -45,11 +127,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     brand: 'Under Armour',
     category: 'jackets',
     priceMAD: 300,
-    image: '/assets/aistudio/image_b08b986d.png',
-    images: [
-      '/assets/aistudio/image_b08b986d.png',
-      '/assets/aistudio/image_fe9a4c0b.png',
-    ],
+    image: '/assets/aistudio/image_84872b9a.png',
+    images: ['/assets/aistudio/image_84872b9a.png'],
     isNewDrop: true,
     inStock: true,
     sizes: ['S', 'M', 'L', 'XL'],
@@ -60,14 +139,14 @@ export const INITIAL_PRODUCTS: Product[] = [
       },
     ],
     description: {
-      fr: 'Ensemble survêtement Under Armour veste zippée blanche à capuche avec logo dos et pantalon jogger noir assorti.',
-      ar: 'طقم رياضي أندر آرمر مكون من سترة بيضاء بسحاب وغطاء رأس بشعار خلفي مع سروال رياضي أسود.',
-      en: 'Under Armour two-piece tracksuit featuring a crisp white hooded zip jacket with back graphic and black athletic joggers.',
+      fr: 'Ensemble survêtement Under Armour veste zippée blanche à capuche et pantalon jogger noir assorti.',
+      ar: 'طقم رياضي أندر آرمر مكون من سترة بيضاء بسحاب وغطاء رأس مع سروال رياضي أسود.',
+      en: 'Under Armour two-piece tracksuit featuring a crisp white hooded zip jacket and black athletic joggers.',
     },
     features: {
-      fr: ['Tissu coupe-vent léger', 'Logo dos Under Armour signature', 'Jogger taille élastique avec cordon'],
-      ar: ['قماش خفيف مقاوم للرياح', 'شعار أندر آرمر في الظهر', 'سروال بخصر مطاطي وحبل شد'],
-      en: ['Lightweight wind-resistant shell', 'Signature Under Armour back logo', 'Drawcord elastic waist joggers'],
+      fr: ['Tissu coupe-vent léger', 'Veste zippée blanche à capuche', 'Jogger noir taille élastique'],
+      ar: ['قماش خفيف مقاوم للرياح', 'سترة بيضاء بسحاب وغطاء رأس', 'سروال أسود بخصر مطاطي'],
+      en: ['Lightweight wind-resistant shell', 'White full-zip hooded jacket', 'Black drawcord waist joggers'],
     },
   },
   {
@@ -83,7 +162,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     ],
     isNewDrop: true,
     inStock: true,
-    sizes: ['S', 'M', 'L', 'XL'],
+    sizes: ['XL', '2XL'],
     colors: [
       {
         name: { fr: 'Noir Réfléchissant', ar: 'أسود عاكس', en: 'Reflective Black' },
@@ -91,14 +170,14 @@ export const INITIAL_PRODUCTS: Product[] = [
       },
     ],
     description: {
-      fr: 'Pantalon de running Nike Phenom Elite noir avec bandes réfléchissantes et fermetures zippées aux chevilles.',
-      ar: 'سروال الجري نايك فينوم إيليت أسود بأشرطة عاكسة للضوء وسحابات في الجيوب والكاحل.',
-      en: 'Nike Phenom Elite black running pants with reflective calf strips, zip pockets, and ankle zippers.',
+      fr: 'Pantalon de running Nike Phenom Elite noir avec bandes réfléchissantes et fermetures zippées aux chevilles (tailles XL et 2XL).',
+      ar: 'سروال الجري نايك فينوم إيليت أسود بأشرطة عاكسة للضوء وسحابات في الجيوب والكاحل (المقاسات XL و 2XL).',
+      en: 'Nike Phenom Elite black running pants with reflective calf strips, zip pockets, and ankle zippers (Sizes XL & 2XL).',
     },
     features: {
-      fr: ['Bandes réfléchissantes de nuit', 'Poches zippées sécurisées', 'Zips aux chevilles pour enfilage facile'],
-      ar: ['أشرطة عاكسة للجري الليلي', 'جيوب آمنة بسحاب', 'سحابات في أسفل الساق'],
-      en: ['High-visibility reflective strips', 'Secure zip side pockets', 'Zippered ankle cuffs'],
+      fr: ['Bandes réfléchissantes de nuit', 'Poches zippées sécurisées', 'Tailles disponibles : XL et 2XL'],
+      ar: ['أشرطة عاكسة للجري الليلي', 'جيوب آمنة بسحاب', 'المقاسات المتوفرة: XL و 2XL'],
+      en: ['High-visibility reflective strips', 'Secure zip side pockets', 'Available sizes: XL & 2XL'],
     },
   },
   {
@@ -193,9 +272,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     category: 'jackets',
     priceMAD: 500,
     image: '/assets/aistudio/image_76dfff24.png',
-    images: [
-      '/assets/aistudio/image_76dfff24.png',
-    ],
+    images: ['/assets/aistudio/image_76dfff24.png'],
     isNewDrop: true,
     inStock: true,
     sizes: ['L'],
@@ -221,38 +298,6 @@ export const INITIAL_PRODUCTS: Product[] = [
       fr: ['Technologie légère Dri-FIT isolante', 'Noir en stock (Vert Émeraude épuisé)', 'Taille unique disponible : L'],
       ar: ['تقنية دراي فت خفيفة وعازلة', 'الأسود متوفر (الأخضر نفذت كميته)', 'المقاس المتوفر: L فقط'],
       en: ['Lightweight Dri-FIT insulation', 'Black in stock (Emerald Green sold out)', 'Available exclusively in Size L'],
-    },
-  },
-  {
-    id: 'nike-neon-green-black-tracksuit',
-    name: 'Nike Neon Green & Black Tracksuit – Dri-FIT ⚡',
-    brand: 'Nike Dri-FIT',
-    category: 'jackets',
-    priceMAD: 300,
-    image: '/assets/aistudio/image_c91fc384.png',
-    images: [
-      '/assets/aistudio/image_c91fc384.png',
-      '/assets/aistudio/image_b27bac71.png',
-      '/assets/aistudio/image_ea1333e5.png',
-    ],
-    isNewDrop: true,
-    inStock: true,
-    sizes: ['S', 'M', 'L', 'XL'],
-    colors: [
-      {
-        name: { fr: 'Vert Néon & Noir', ar: 'أخضر نيون وأسود', en: 'Neon Green & Black' },
-        hex: '#d9f99d',
-      },
-    ],
-    description: {
-      fr: 'Survêtement Nike Dri-FIT noir et vert néon avec veste coupe-vent à capuche, empiècements blancs et pantalon à bande latérale néon.',
-      ar: 'طقم رياضي نايك دراي فت بالأسود والأخضر النيون، يضم سترة بغطاء رأس وسروال بشريط جانبي نيون.',
-      en: 'Nike Dri-FIT neon green and black windbreaker tracksuit featuring colorblock hood jacket and side-stripe track pants.',
-    },
-    features: {
-      fr: ['Tissu respirant Dri-FIT léger', 'Design colorblock Vert Néon & Noir', 'Bandes contrastées sur pantalon'],
-      ar: ['قماش دراي فت خفيف ومريح', 'تصميم نيون جذاب وعصري', 'شريط جانبي رياضي على السروال'],
-      en: ['Lightweight breathable Dri-FIT fabric', 'Neon green & black chevron blocking', 'Matching side-stripe track pants'],
     },
   },
   {
@@ -321,64 +366,6 @@ export const INITIAL_PRODUCTS: Product[] = [
     },
   },
   {
-    id: 'nike-fuchsia-black-set',
-    name: 'Nike Ensemble Sport Fuchsia Électrique & Noir – Veste à Capuche et Pantalon ⚡️',
-    brand: 'Nike ',
-    category: 'jackets',
-    priceMAD: 300,
-    image: '/assets/aistudio/image_d5a170d3.png',
-    isNewDrop: true,
-    inStock: true,
-    sizes: ['S', 'M', 'L', 'XL'],
-    colors: [
-      {
-        name: { fr: 'Fuchsia Électrique & Noir', ar: 'فوشيا كهربائي وأسود', en: 'Electric Fuchsia & Black' },
-        hex: '#db2777',
-      },
-    ],
-    description: {
-      fr: 'Ensemble sport Nike coloris Fuchsia Électrique, noir et blanc avec veste zippée à capuche et pantalon assorti.',
-      ar: 'طقم رياضي  من نايك باللون الفوشيا الكهربائي والأسود والأبيض، يضم سترة بغطاء رأس وسروال متناسق.',
-      en: 'Nike tracksuit in Electric Fuchsia, black, and crisp white with hooded zip windbreaker and tapered track pants.',
-    },
-    features: {
-      fr: ['Coupe féminine athlétique', 'Colorblock Fuchsia Électrique vif', 'Veste zippée + pantalon assorti'],
-      ar: ['قصة رياضية أنيقة', 'ألوان فوشيا كهربائي جذابة', 'طقم كامل سترة وسروال'],
-      en: ['Athletic silhouette', 'Vibrant Electric Fuchsia blocking', 'Matching hooded jacket & pants'],
-    },
-  },
-  {
-    id: 'nike-electrique-black-tracksuit',
-    name: 'Nike Électrique ⚡️ Tracksuit Sport Noir 🖤',
-    brand: 'Nike',
-    category: 'jackets',
-    priceMAD: 300,
-    image: '/assets/aistudio/image_289c0a64.png',
-    images: [
-      '/assets/aistudio/image_289c0a64.png',
-      '/assets/aistudio/image_a096323b.png',
-    ],
-    isNewDrop: true,
-    inStock: false,
-    sizes: ['M', '2XL'],
-    colors: [
-      {
-        name: { fr: 'Noir Électrique', ar: 'أسود كهربائي', en: 'Electric Black' },
-        hex: '#18181b',
-      },
-    ],
-    description: {
-      fr: 'Survêtement Nike Électrique noir intégral avec logo Swoosh réfléchissant dos, veste à capuche et pantalon léger (tailles M et 2XL).',
-      ar: 'طقم نايك إلكتريك باللون الأسود الكامل مع شعار خلفي عاكس للضوء، متوفر بمقاس M و 2XL.',
-      en: 'All-black Nike Électrique sport tracksuit featuring bold reflective back Swoosh graphic and matching tapered pants (Sizes M & 2XL).',
-    },
-    features: {
-      fr: ['Grand Swoosh réfléchissant au dos', 'Tissu léger coupe-vent', 'Disponible en tailles M et 2XL'],
-      ar: ['شعار نايك كبير عاكس في الظهر', 'قماش خفيف مريح', 'متوفر بمقاسات M و 2XL'],
-      en: ['Bold reflective back Swoosh graphic', 'Lightweight windproof weave', 'Available in sizes M and 2XL'],
-    },
-  },
-  {
     id: 'nike-division-spider-black',
     name: 'Nike Running Division Spider – Noir 🖤',
     brand: 'Nike Running',
@@ -440,6 +427,98 @@ export const INITIAL_PRODUCTS: Product[] = [
       fr: ['Tissu respirant Running Division', 'Motifs Spider contrastés sur manches', 'Coupe athlétique S à 2XL'],
       ar: ['قماش خفيف مخصص للجري', 'رسومات سبايدر متباينة على الأكمام', 'متوفر من S إلى 2XL'],
       en: ['Breathable Running Division knit', 'Contrast geometric sleeve art', 'Sizes S through 2XL'],
+    },
+  },
+
+  // Sold-out items kept cleanly at the end of the catalog
+  {
+    id: 'nike-neon-green-black-tracksuit',
+    name: 'Nike Neon Green & Black Tracksuit – Dri-FIT ⚡',
+    brand: 'Nike Dri-FIT',
+    category: 'jackets',
+    priceMAD: 300,
+    image: '/assets/aistudio/image_c91fc384.png',
+    images: [
+      '/assets/aistudio/image_c91fc384.png',
+      '/assets/aistudio/image_b27bac71.png',
+      '/assets/aistudio/image_ea1333e5.png',
+    ],
+    isNewDrop: true,
+    inStock: false,
+    sizes: ['S', 'M', 'L', 'XL'],
+    colors: [
+      {
+        name: { fr: 'Vert Néon & Noir', ar: 'أخضر نيون وأسود', en: 'Neon Green & Black' },
+        hex: '#d9f99d',
+      },
+    ],
+    description: {
+      fr: 'Survêtement Nike Dri-FIT noir et vert néon avec veste coupe-vent à capuche, empiècements blancs et pantalon à bande latérale néon.',
+      ar: 'طقم رياضي نايك دراي فت بالأسود والأخضر النيون، يضم سترة بغطاء رأس وسروال بشريط جانبي نيون.',
+      en: 'Nike Dri-FIT neon green and black windbreaker tracksuit featuring colorblock hood jacket and side-stripe track pants.',
+    },
+    features: {
+      fr: ['Tissu respirant Dri-FIT léger', 'Design colorblock Vert Néon & Noir', 'Bandes contrastées sur pantalon'],
+      ar: ['قماش دراي فت خفيف ومريح', 'تصميم نيون جذاب وعصري', 'شريط جانبي رياضي على السروال'],
+      en: ['Lightweight breathable Dri-FIT fabric', 'Neon green & black chevron blocking', 'Matching side-stripe track pants'],
+    },
+  },
+  {
+    id: 'nike-fuchsia-black-set',
+    name: 'Nike Ensemble Sport Fuchsia Électrique & Noir – Veste à Capuche et Pantalon ⚡️',
+    brand: 'Nike',
+    category: 'jackets',
+    priceMAD: 300,
+    image: '/assets/aistudio/image_d5a170d3.png',
+    isNewDrop: true,
+    inStock: false,
+    sizes: ['S', 'M', 'L', 'XL'],
+    colors: [
+      {
+        name: { fr: 'Fuchsia Électrique & Noir', ar: 'فوشيا كهربائي وأسود', en: 'Electric Fuchsia & Black' },
+        hex: '#db2777',
+      },
+    ],
+    description: {
+      fr: 'Ensemble sport Nike coloris Fuchsia Électrique, noir et blanc avec veste zippée à capuche et pantalon assorti.',
+      ar: 'طقم رياضي من نايك باللون الفوشيا الكهربائي والأسود والأبيض، يضم سترة بغطاء رأس وسروال متناسق.',
+      en: 'Nike tracksuit in Electric Fuchsia, black, and crisp white with hooded zip windbreaker and tapered track pants.',
+    },
+    features: {
+      fr: ['Coupe athlétique', 'Colorblock Fuchsia Électrique vif', 'Veste zippée + pantalon assorti'],
+      ar: ['قصة رياضية أنيقة', 'ألوان فوشيا كهربائي جذابة', 'طقم كامل سترة وسروال'],
+      en: ['Athletic silhouette', 'Vibrant Electric Fuchsia blocking', 'Matching hooded jacket & pants'],
+    },
+  },
+  {
+    id: 'nike-electrique-black-tracksuit',
+    name: 'Nike Électrique ⚡️ Tracksuit Sport Noir 🖤',
+    brand: 'Nike',
+    category: 'jackets',
+    priceMAD: 300,
+    image: '/assets/aistudio/image_289c0a64.png',
+    images: [
+      '/assets/aistudio/image_289c0a64.png',
+      '/assets/aistudio/image_a096323b.png',
+    ],
+    isNewDrop: true,
+    inStock: false,
+    sizes: ['M', '2XL'],
+    colors: [
+      {
+        name: { fr: 'Noir Électrique', ar: 'أسود كهربائي', en: 'Electric Black' },
+        hex: '#18181b',
+      },
+    ],
+    description: {
+      fr: 'Survêtement Nike Électrique noir intégral avec logo Swoosh réfléchissant dos, veste à capuche et pantalon léger (tailles M et 2XL).',
+      ar: 'طقم نايك إلكتريك باللون الأسود الكامل مع شعار خلفي عاكس للضوء، متوفر بمقاس M و 2XL.',
+      en: 'All-black Nike Électrique sport tracksuit featuring bold reflective back Swoosh graphic and matching tapered pants (Sizes M & 2XL).',
+    },
+    features: {
+      fr: ['Grand Swoosh réfléchissant au dos', 'Tissu léger coupe-vent', 'Disponible en tailles M et 2XL'],
+      ar: ['شعار نايك كبير عاكس في الظهر', 'قماش خفيف مريح', 'متوفر بمقاسات M و 2XL'],
+      en: ['Bold reflective back Swoosh graphic', 'Lightweight windproof weave', 'Available in sizes M and 2XL'],
     },
   },
 ];

@@ -35,6 +35,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     (sum, item) => sum + item.product.priceMAD * item.quantity,
     0
   );
+  const hasFreeShipping = items.some((item) => item.product.freeShipping);
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
@@ -181,8 +182,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   </div>
                   <div className="flex justify-between text-zinc-400">
                     <span>{t.cart.shipping}</span>
-                    <span className="text-zinc-300 font-mono">
-                      20 MAD (Casa) · dès 25 MAD (Maroc)
+                    <span className={`font-mono ${hasFreeShipping ? 'text-emerald-400 font-bold' : 'text-zinc-300'}`}>
+                      {hasFreeShipping
+                        ? `${t.catalog.freeShipping} (0 ${t.catalog.priceMAD})`
+                        : '20 MAD (Casa) · dès 25 MAD (Maroc)'}
                     </span>
                   </div>
                   <div className="pt-2 border-t border-white/[0.08] flex justify-between text-base font-extrabold text-white">
@@ -191,9 +194,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       {subtotalMAD.toLocaleString()} {t.catalog.priceMAD}
                     </span>
                   </div>
-                  <p className="text-[11px] text-zinc-500">
-                    + Frais de livraison calculés selon votre ville à l'étape suivante
-                  </p>
+                  {!hasFreeShipping && (
+                    <p className="text-[11px] text-zinc-500">
+                      + Frais de livraison calculés selon votre ville à l'étape suivante
+                    </p>
+                  )}
                 </div>
 
                 <button

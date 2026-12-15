@@ -51,7 +51,7 @@ export function generateWhatsAppMessage(
     });
     msg += `\n----------------------------------------\n`;
     msg += `💵 *المجموع الفرعي:* ${subtotalMAD.toLocaleString()} درهم\n`;
-    msg += `🚚 *مصاريف التوصيل (${customer.city}):* ${shippingMAD} درهم\n`;
+    msg += `🚚 *مصاريف التوصيل (${customer.city}):* ${shippingMAD === 0 ? 'توصيل مجاني (0 درهم)' : `${shippingMAD} درهم`}\n`;
     msg += `💰 *المجموع الإجمالي الواجب أداؤه:* *${grandTotalMAD.toLocaleString()} درهم مغربي (MAD)*\n`;
     msg += `📦 *طريقة الدفع:* الدفع نقداً عند الاستلام (Cash on Delivery)\n`;
     msg += `----------------------------------------\n`;
@@ -85,7 +85,7 @@ export function generateWhatsAppMessage(
     });
     msg += `\n----------------------------------------\n`;
     msg += `💵 *Subtotal:* ${subtotalMAD.toLocaleString()} MAD\n`;
-    msg += `🚚 *Shipping (${customer.city}):* ${shippingMAD} MAD\n`;
+    msg += `🚚 *Shipping (${customer.city}):* ${shippingMAD === 0 ? 'Free Delivery (0 MAD)' : `${shippingMAD} MAD`}\n`;
     msg += `💰 *GRAND TOTAL TO PAY:* *${grandTotalMAD.toLocaleString()} MAD*\n`;
     msg += `📦 *Payment Mode:* Cash on Delivery (COD)\n`;
     msg += `----------------------------------------\n`;
@@ -119,7 +119,7 @@ export function generateWhatsAppMessage(
   });
   msg += `\n----------------------------------------\n`;
   msg += `💵 *Sous-total:* ${subtotalMAD.toLocaleString()} MAD\n`;
-  msg += `🚚 *Frais de livraison (${customer.city}):* ${shippingMAD} MAD\n`;
+  msg += `🚚 *Frais de livraison (${customer.city}):* ${shippingMAD === 0 ? 'Livraison Gratuite (0 MAD)' : `${shippingMAD} MAD`}\n`;
   msg += `💰 *TOTAL À PAYER:* *${grandTotalMAD.toLocaleString()} MAD*\n`;
   msg += `📦 *Mode de Paiement:* Paiement Cash à la Livraison (COD)\n`;
   msg += `----------------------------------------\n`;

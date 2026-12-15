@@ -34,6 +34,7 @@ export interface Product {
   badge?: LocalizedText;
   isNewDrop?: boolean;
   inStock: boolean;
+  freeShipping?: boolean;
   sizes: string[];
   colors: ProductColor[];
   description: LocalizedText;

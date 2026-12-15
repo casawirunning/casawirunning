@@ -202,16 +202,20 @@ export default function App() {
     });
   };
 
-  // Filtered Products (All drops + search)
+  // Filtered Products (All drops + search, with sold-out items always placed at the end)
   const filteredProducts = useMemo(() => {
-    if (!searchQuery.trim()) return INITIAL_PRODUCTS;
+    const sortByAvailability = (list: Product[]) =>
+      [...list].sort((a, b) => Number(b.inStock) - Number(a.inStock));
+
+    if (!searchQuery.trim()) return sortByAvailability(INITIAL_PRODUCTS);
     const query = searchQuery.toLowerCase().trim();
-    return INITIAL_PRODUCTS.filter((product) => {
+    const matched = INITIAL_PRODUCTS.filter((product) => {
       const matchesName = product.name.toLowerCase().includes(query);
       const matchesBrand = product.brand.toLowerCase().includes(query);
       const matchesDesc = product.description[lang].toLowerCase().includes(query);
       return matchesName || matchesBrand || matchesDesc;
     });
+    return sortByAvailability(matched);
   }, [searchQuery, lang]);
 
   const totalCartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);

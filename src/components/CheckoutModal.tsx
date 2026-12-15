@@ -41,11 +41,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [errorMsg, setErrorMsg] = useState<string>('');
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
-  // Find shipping fee based on selected city (default to 20 MAD for Casablanca)
+  // Find shipping fee based on selected city (default to 20 MAD for Casablanca), or 0 MAD if free shipping applies
   const currentCityObj = MOROCCAN_CITIES.find(
     (c) => c[lang] === customer.city || c.fr === customer.city || c.en === customer.city || c.ar === customer.city
   ) || MOROCCAN_CITIES[0];
-  const shippingFeeMAD = currentCityObj.shippingFeeMAD;
+  const hasFreeShipping = items.some((item) => item.product.freeShipping);
+  const shippingFeeMAD = hasFreeShipping ? 0 : currentCityObj.shippingFeeMAD;
 
   const subtotalMAD = items.reduce(
     (sum, item) => sum + item.product.priceMAD * item.quantity,
@@ -173,8 +174,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <MapPin className="w-3.5 h-3.5" style={{ color: colorway.dotColor }} />
                 <span>{t.checkout.city} *</span>
               </label>
-              <span className="text-[11px] font-mono text-zinc-400">
-                Frais: <strong className="text-white">{shippingFeeMAD} MAD</strong>
+              <span className={`text-[11px] font-mono ${hasFreeShipping ? 'text-emerald-400 font-bold' : 'text-zinc-400'}`}>
+                {hasFreeShipping ? (
+                  t.catalog.freeShipping
+                ) : (
+                  <>
+                    Frais: <strong className="text-white">{shippingFeeMAD} MAD</strong>
+                  </>
+                )}
               </span>
             </div>
             <select
@@ -186,7 +193,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             >
               {MOROCCAN_CITIES.map((c) => (
                 <option key={c.id} value={c[lang]}>
-                  {c[lang]} ({c.delayHours}) — {c.shippingFeeMAD} MAD
+                  {c[lang]} ({c.delayHours}) — {hasFreeShipping ? t.catalog.freeShipping : `${c.shippingFeeMAD} MAD`}
                 </option>
               ))}
             </select>
@@ -256,7 +263,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <Truck className="w-3.5 h-3.5 text-zinc-400" />
                 <span>{t.checkout.shippingFee} ({customer.city})</span>
               </span>
-              <span className="font-mono text-zinc-200 tabular-nums">+{shippingFeeMAD} {t.catalog.priceMAD}</span>
+              <span className={`font-mono tabular-nums ${hasFreeShipping ? 'text-emerald-400 font-bold' : 'text-zinc-200'}`}>
+                {hasFreeShipping ? `0 ${t.catalog.priceMAD} (${t.catalog.freeShipping})` : `+${shippingFeeMAD} ${t.catalog.priceMAD}`}
+              </span>
             </div>
             <div className="pt-2 border-t border-white/[0.08] flex items-center justify-between">
               <div>
