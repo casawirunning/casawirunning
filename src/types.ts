@@ -30,6 +30,7 @@ export interface Product {
   originalPriceMAD?: number;
   image: string;
   images?: string[];
+  imageFit?: 'contain' | 'cover';
   autoSwitchImages?: boolean;
   autoSwitchIntervalMs?: number;
   autoSwitchDelayMs?: number;
@@ -37,6 +38,7 @@ export interface Product {
   isNewDrop?: boolean;
   inStock: boolean;
   freeShipping?: boolean;
+  tiktokUrl?: string;
   sizes: string[];
   colors: ProductColor[];
   description: LocalizedText;

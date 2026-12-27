@@ -60,6 +60,7 @@ export const TRANSLATIONS: Record<Language, {
     zoomOut: string;
     resetZoom: string;
     angleLabel: string;
+    watchOnTikTok: string;
   };
   cart: {
     title: string;
@@ -194,6 +195,7 @@ export const TRANSLATIONS: Record<Language, {
       zoomOut: 'Dézoomer',
       resetZoom: 'Réinitialiser',
       angleLabel: 'Vue',
+      watchOnTikTok: 'Voir sur TikTok',
     },
     cart: {
       title: 'Votre Panier',
@@ -328,6 +330,7 @@ export const TRANSLATIONS: Record<Language, {
       zoomOut: 'تصغير',
       resetZoom: 'إعادة ضبط',
       angleLabel: 'زاوية',
+      watchOnTikTok: 'شاهد على تيك توك',
     },
     cart: {
       title: 'سلة المشتريات',
@@ -462,6 +465,7 @@ export const TRANSLATIONS: Record<Language, {
       zoomOut: 'Zoom out',
       resetZoom: 'Reset',
       angleLabel: 'View',
+      watchOnTikTok: 'Watch on TikTok',
     },
     cart: {
       title: 'Your Bag',

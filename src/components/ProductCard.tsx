@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ShoppingBag, Check, ZoomIn } from 'lucide-react';
+import { ShoppingBag, Check, ZoomIn, Play } from 'lucide-react';
 import { Language, Product } from '../types';
 import { TRANSLATIONS } from '../data/translations';
 import { Colorway } from '../data/themes';
@@ -164,7 +164,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     onError={() => setImageError(true)}
                     referrerPolicy="no-referrer"
                     loading="lazy"
-                    className={`w-full h-full object-contain object-center group-hover:scale-[1.03] transition-transform duration-300 ease-out ${
+                    className={`w-full h-full ${
+                      product.imageFit === 'cover' ? 'object-cover' : 'object-contain'
+                    } object-center group-hover:scale-[1.03] transition-transform duration-300 ease-out ${
                       isProductSoldOut ? 'opacity-55 grayscale-[45%]' : ''
                     }`}
                   />
@@ -178,7 +180,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               onError={() => setImageError(true)}
               referrerPolicy="no-referrer"
               loading="lazy"
-              className={`w-full h-full object-contain object-center group-hover:scale-[1.03] transition-transform duration-300 ease-out ${
+              className={`w-full h-full ${
+                product.imageFit === 'cover' ? 'object-cover' : 'object-contain'
+              } object-center group-hover:scale-[1.03] transition-transform duration-300 ease-out ${
                 isProductSoldOut ? 'opacity-55 grayscale-[45%]' : ''
               }`}
             />
@@ -204,6 +208,22 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               {t.catalog.soldOut}
             </span>
           </div>
+        )}
+
+        {/* Direct TikTok Video Link when available */}
+        {product.tiktokUrl && (
+          <a
+            href={product.tiktokUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            aria-label={`${product.name} — ${t.productModal.watchOnTikTok}`}
+            title={t.productModal.watchOnTikTok}
+            className="absolute top-2 left-2 z-10 h-7 px-2.5 rounded-full bg-zinc-950/80 hover:bg-black text-white border border-white/15 backdrop-blur-xs flex items-center gap-1 text-[10px] sm:text-[11px] font-bold tracking-wide shadow-sm transition-transform hover:scale-105 active:scale-95"
+          >
+            <Play className="w-3 h-3 fill-current shrink-0" />
+            <span>TikTok</span>
+          </a>
         )}
 
         {/* Subtle Zoom Affordance Icon */}

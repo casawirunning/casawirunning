@@ -45,8 +45,13 @@ export const INITIAL_PRODUCTS: Product[] = [
       '/assets/aistudio/image_58b1f252.png',
       '/assets/aistudio/image_5f31475b.png',
     ],
+    imageFit: 'cover',
+    autoSwitchImages: true,
+    autoSwitchIntervalMs: 3600,
+    autoSwitchDelayMs: 1200,
     isNewDrop: true,
     inStock: true,
+    tiktokUrl: 'https://www.tiktok.com/@casawirunning1/video/7720399702058863892',
     sizes: ['L', 'XL', '2XL'],
     colors: [
       {
@@ -78,11 +83,13 @@ export const INITIAL_PRODUCTS: Product[] = [
       '/assets/aistudio/image_1341aa1f.png',
       '/assets/aistudio/image_a6709834.png',
     ],
+    imageFit: 'cover',
     autoSwitchImages: true,
     autoSwitchIntervalMs: 3200,
     autoSwitchDelayMs: 400,
     isNewDrop: true,
     inStock: true,
+    tiktokUrl: 'https://www.tiktok.com/@casawirunning1/video/7720407840048860436',
     sizes: ['Standard'],
     colors: [
       {

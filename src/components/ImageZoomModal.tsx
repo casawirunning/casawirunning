@@ -624,49 +624,67 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
             </div>
           </div>
 
-          {/* Add to Cart Action */}
-          <button
-            type="button"
-            disabled={isSelectionUnavailable}
-            onClick={handleModalAddToCart}
-            className={`w-full sm:w-auto py-2.5 px-5 rounded-lg text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-2 transition-all whitespace-nowrap shrink-0 ${
-              isSelectionUnavailable
-                ? isDark
-                  ? 'bg-white/[0.06] text-zinc-400 border border-white/[0.08] cursor-not-allowed'
-                  : 'bg-zinc-200 text-zinc-500 border border-zinc-300 cursor-not-allowed'
-                : 'cursor-pointer active:scale-95'
-            }`}
-            style={
-              isSelectionUnavailable
-                ? undefined
-                : isAddedRecently
-                  ? { backgroundColor: '#10B981', color: '#000000' }
-                  : {
-                      backgroundColor: colorway.accent,
-                      color: colorway.accentText,
-                      boxShadow: `0 2px 12px ${colorway.glow}`,
-                    }
-            }
-          >
-            {isSelectionUnavailable ? (
-              <span>{t.catalog.soldOut}</span>
-            ) : isAddedRecently ? (
-              <>
-                <Check className="w-4 h-4 stroke-[3]" />
-                <span>{t.catalog.addedToCart}</span>
-              </>
-            ) : (
-              <>
-                <ShoppingBag className="w-4 h-4" />
-                <span>
-                  {t.catalog.addToCart}
-                  {activeColorObj && product.colors.filter((c) => c.inStock !== false).length > 1
-                    ? ` · ${activeColorObj.name[lang]}`
-                    : ''}
-                </span>
-              </>
+          {/* Actions: Optional TikTok Video + Add to Cart */}
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto">
+            {product.tiktokUrl && (
+              <a
+                href={product.tiktokUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`w-full sm:w-auto py-2.5 px-4 rounded-lg text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-1.5 border transition-all whitespace-nowrap shrink-0 active:scale-95 ${
+                  isDark
+                    ? 'bg-zinc-900 hover:bg-black text-white border-white/15 hover:border-white/30'
+                    : 'bg-zinc-900 hover:bg-black text-white border-zinc-900'
+                }`}
+              >
+                <Play className="w-3.5 h-3.5 fill-current shrink-0" />
+                <span>{t.productModal.watchOnTikTok}</span>
+              </a>
             )}
-          </button>
+
+            <button
+              type="button"
+              disabled={isSelectionUnavailable}
+              onClick={handleModalAddToCart}
+              className={`w-full sm:w-auto py-2.5 px-5 rounded-lg text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-2 transition-all whitespace-nowrap shrink-0 ${
+                isSelectionUnavailable
+                  ? isDark
+                    ? 'bg-white/[0.06] text-zinc-400 border border-white/[0.08] cursor-not-allowed'
+                    : 'bg-zinc-200 text-zinc-500 border border-zinc-300 cursor-not-allowed'
+                  : 'cursor-pointer active:scale-95'
+              }`}
+              style={
+                isSelectionUnavailable
+                  ? undefined
+                  : isAddedRecently
+                    ? { backgroundColor: '#10B981', color: '#000000' }
+                    : {
+                        backgroundColor: colorway.accent,
+                        color: colorway.accentText,
+                        boxShadow: `0 2px 12px ${colorway.glow}`,
+                      }
+              }
+            >
+              {isSelectionUnavailable ? (
+                <span>{t.catalog.soldOut}</span>
+              ) : isAddedRecently ? (
+                <>
+                  <Check className="w-4 h-4 stroke-[3]" />
+                  <span>{t.catalog.addedToCart}</span>
+                </>
+              ) : (
+                <>
+                  <ShoppingBag className="w-4 h-4" />
+                  <span>
+                    {t.catalog.addToCart}
+                    {activeColorObj && product.colors.filter((c) => c.inStock !== false).length > 1
+                      ? ` · ${activeColorObj.name[lang]}`
+                      : ''}
+                  </span>
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </div>
     </div>
