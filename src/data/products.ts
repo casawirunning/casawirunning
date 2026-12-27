@@ -184,6 +184,11 @@ export const INITIAL_PRODUCTS: Product[] = [
     priceMAD: 149,
     image: '/assets/aistudio/image_7ef78626.png',
     images: ['/assets/aistudio/image_7ef78626.png'],
+    badge: {
+      fr: 'Promo Hiver',
+      ar: 'تخفيض الشتاء',
+      en: 'Winter Promo',
+    },
     isNewDrop: true,
     inStock: true,
     sizes: ['S', 'M'],
@@ -194,14 +199,14 @@ export const INITIAL_PRODUCTS: Product[] = [
       },
     ],
     description: {
-      fr: 'Short Burberry à carreaux iconiques beige, noir et rouge avec taille élastique et cordon de serrage (tailles S et M).',
-      ar: 'شورت بربري بنقشة المربعات الكلاسيكية باللون البيج والأسود والأحمر مع خصر مطاطي (المقاسات S و M).',
-      en: 'Iconic check Burberry shorts in archive beige, black, and red with elastic drawstring waistband (Sizes S & M).',
+      fr: 'Promo hors-saison ! Short d’été Burberry à prix réduit pendant l’hiver — carreaux iconiques beige, noir et rouge avec taille élastique (tailles S et M).',
+      ar: 'عرض خاص خارج الموسم! شورت صيفي بربري بسعر مخفض خلال فصل الشتاء — نقشة المربعات الكلاسيكية مع خصر مطاطي (المقاسات S و M).',
+      en: 'Off-season deal! Summer Burberry shorts marked down for winter — archive beige, black, and red check with elastic drawcord waist (Sizes S & M).',
     },
     features: {
-      fr: ['Motif à carreaux classique', 'Taille élastique avec cordon noir', 'Tailles disponibles : S et M'],
-      ar: ['نقشة مربعات كلاسيكية أنيقة', 'خصر مطاطي مع حبل شد أسود', 'المقاسات المتوفرة: S و M'],
-      en: ['Signature archive check pattern', 'Elastic drawcord waistband', 'Available sizes: S and M'],
+      fr: ['Prix promo hors-saison (hiver)', 'Motif à carreaux classique', 'Tailles disponibles : S et M'],
+      ar: ['سعر ترويجي خارج الموسم (الشتاء)', 'نقشة مربعات كلاسيكية أنيقة', 'المقاسات المتوفرة: S و M'],
+      en: ['Off-season winter promo price', 'Signature archive check pattern', 'Available sizes: S and M'],
     },
   },
   {

@@ -539,6 +539,11 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
                   {t.catalog.priceMAD}
                 </span>
               </span>
+              {product.badge && !isProductSoldOut && (
+                <span className="text-xs font-mono font-bold text-amber-500 uppercase">
+                  · {product.badge[lang]}
+                </span>
+              )}
               {product.freeShipping && !isProductSoldOut && (
                 <span className="text-xs font-mono font-bold text-emerald-500">
                   · {t.catalog.freeShipping}

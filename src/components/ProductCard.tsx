@@ -210,8 +210,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </div>
         )}
 
-        {/* Direct TikTok Video Link when available */}
-        {product.tiktokUrl && (
+        {/* Direct TikTok Video Link or Promo Badge when available */}
+        {product.tiktokUrl ? (
           <a
             href={product.tiktokUrl}
             target="_blank"
@@ -224,6 +224,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <Play className="w-3 h-3 fill-current shrink-0" />
             <span>TikTok</span>
           </a>
+        ) : (
+          product.badge && !isProductSoldOut && (
+            <span className="pointer-events-none absolute top-2 left-2 z-10 px-2 py-0.5 rounded-md bg-amber-400 text-zinc-950 text-[10px] sm:text-[11px] font-mono font-black uppercase tracking-wider shadow-sm">
+              {product.badge[lang]}
+            </span>
+          )
         )}
 
         {/* Subtle Zoom Affordance Icon */}
@@ -307,6 +313,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             {product.originalPriceMAD && (
               <span className="text-[10px] sm:text-xs text-zinc-400 line-through font-mono tabular-nums">
                 {product.originalPriceMAD.toLocaleString()} {t.catalog.priceMAD}
+              </span>
+            )}
+            {product.badge && !isProductSoldOut && (
+              <span className="text-[10px] sm:text-xs font-mono font-bold text-amber-500 uppercase">
+                · {product.badge[lang]}
               </span>
             )}
             {product.freeShipping && !isProductSoldOut && (
