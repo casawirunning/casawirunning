@@ -330,12 +330,15 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'nike-emerald-black-gilet',
-    name: 'Nike Gilet Sans Manches Dri-FIT – Noir | Léger & Sportif',
+    name: 'Nike Gilet Sans Manches Dri-FIT – Vert Émeraude & Noir | Léger & Sportif',
     brand: 'Nike Dri-FIT',
     category: 'jackets',
     priceMAD: 500,
     image: '/assets/aistudio/image_76dfff24.png',
-    images: ['/assets/aistudio/image_76dfff24.png'],
+    images: [
+      '/assets/aistudio/image_76dfff24.png',
+      '/assets/aistudio/image_a0a40abc.png',
+    ],
     isNewDrop: true,
     inStock: true,
     sizes: ['L'],
@@ -349,18 +352,19 @@ export const INITIAL_PRODUCTS: Product[] = [
       {
         name: { fr: 'Vert Émeraude', ar: 'أخضر زمردي', en: 'Emerald Green' },
         hex: '#10b981',
-        inStock: false,
+        image: '/assets/aistudio/image_a0a40abc.png',
+        inStock: true,
       },
     ],
     description: {
-      fr: 'Gilet sans manches Nike Dri-FIT léger et sportif. Coloris Noir disponible en taille L uniquement (Vert Émeraude épuisé).',
-      ar: 'صديرية نايك دراي فت خفيفة ورياضية بدون أكمام. اللون الأسود متوفر بمقاس L فقط (الأخضر الزمردي نفذت كميته).',
-      en: 'Lightweight quilted Nike Dri-FIT sleeveless vest. Black available in Size L only (Emerald Green sold out).',
+      fr: 'Gilet sans manches Nike Dri-FIT léger et sportif. Coloris Noir et Vert Émeraude disponibles en taille L uniquement.',
+      ar: 'صديرية نايك دراي فت خفيفة ورياضية بدون أكمام. اللونان الأسود والأخضر الزمردي متوفران بمقاس L فقط.',
+      en: 'Lightweight quilted Nike Dri-FIT sleeveless vest. Both Black and Emerald Green are available in Size L only.',
     },
     features: {
-      fr: ['Technologie légère Dri-FIT isolante', 'Noir en stock (Vert Émeraude épuisé)', 'Taille unique disponible : L'],
-      ar: ['تقنية دراي فت خفيفة وعازلة', 'الأسود متوفر (الأخضر نفذت كميته)', 'المقاس المتوفر: L فقط'],
-      en: ['Lightweight Dri-FIT insulation', 'Black in stock (Emerald Green sold out)', 'Available exclusively in Size L'],
+      fr: ['Technologie légère Dri-FIT isolante', 'Noir & Vert Émeraude en stock', 'Taille unique disponible : L'],
+      ar: ['تقنية دراي فت خفيفة وعازلة', 'الأسود والأخضر الزمردي متوفران', 'المقاس المتوفر: L فقط'],
+      en: ['Lightweight Dri-FIT insulation', 'Black & Emerald Green in stock', 'Available exclusively in Size L'],
     },
   },
   {
@@ -493,6 +497,38 @@ export const INITIAL_PRODUCTS: Product[] = [
     },
   },
 
+  {
+    id: 'nike-electrique-black-tracksuit',
+    name: 'Nike Électrique ⚡️ Tracksuit Sport Noir 🖤',
+    brand: 'Nike',
+    category: 'jackets',
+    priceMAD: 300,
+    image: '/assets/aistudio/image_289c0a64.png',
+    images: [
+      '/assets/aistudio/image_289c0a64.png',
+      '/assets/aistudio/image_a096323b.png',
+    ],
+    isNewDrop: true,
+    inStock: true,
+    sizes: ['M', '2XL'],
+    colors: [
+      {
+        name: { fr: 'Noir Électrique', ar: 'أسود كهربائي', en: 'Electric Black' },
+        hex: '#18181b',
+      },
+    ],
+    description: {
+      fr: 'Survêtement Nike Électrique noir intégral avec logo Swoosh réfléchissant dos, veste à capuche et pantalon léger (tailles M et 2XL).',
+      ar: 'طقم نايك إلكتريك باللون الأسود الكامل مع شعار خلفي عاكس للضوء، متوفر بمقاس M و 2XL.',
+      en: 'All-black Nike Électrique sport tracksuit featuring bold reflective back Swoosh graphic and matching tapered pants (Sizes M & 2XL).',
+    },
+    features: {
+      fr: ['Grand Swoosh réfléchissant au dos', 'Tissu léger coupe-vent', 'Disponible en tailles M et 2XL'],
+      ar: ['شعار نايك كبير عاكس في الظهر', 'قماش خفيف مريح', 'متوفر بمقاسات M و 2XL'],
+      en: ['Bold reflective back Swoosh graphic', 'Lightweight windproof weave', 'Available in sizes M and 2XL'],
+    },
+  },
+
   // Sold-out items kept cleanly at the end of the catalog
   {
     id: 'nike-phenom-elite-running-pants',
@@ -582,37 +618,6 @@ export const INITIAL_PRODUCTS: Product[] = [
       fr: ['Coupe athlétique', 'Colorblock Fuchsia Électrique vif', 'Veste zippée + pantalon assorti'],
       ar: ['قصة رياضية أنيقة', 'ألوان فوشيا كهربائي جذابة', 'طقم كامل سترة وسروال'],
       en: ['Athletic silhouette', 'Vibrant Electric Fuchsia blocking', 'Matching hooded jacket & pants'],
-    },
-  },
-  {
-    id: 'nike-electrique-black-tracksuit',
-    name: 'Nike Électrique ⚡️ Tracksuit Sport Noir 🖤',
-    brand: 'Nike',
-    category: 'jackets',
-    priceMAD: 300,
-    image: '/assets/aistudio/image_289c0a64.png',
-    images: [
-      '/assets/aistudio/image_289c0a64.png',
-      '/assets/aistudio/image_a096323b.png',
-    ],
-    isNewDrop: true,
-    inStock: false,
-    sizes: ['M', '2XL'],
-    colors: [
-      {
-        name: { fr: 'Noir Électrique', ar: 'أسود كهربائي', en: 'Electric Black' },
-        hex: '#18181b',
-      },
-    ],
-    description: {
-      fr: 'Survêtement Nike Électrique noir intégral avec logo Swoosh réfléchissant dos, veste à capuche et pantalon léger (tailles M et 2XL).',
-      ar: 'طقم نايك إلكتريك باللون الأسود الكامل مع شعار خلفي عاكس للضوء، متوفر بمقاس M و 2XL.',
-      en: 'All-black Nike Électrique sport tracksuit featuring bold reflective back Swoosh graphic and matching tapered pants (Sizes M & 2XL).',
-    },
-    features: {
-      fr: ['Grand Swoosh réfléchissant au dos', 'Tissu léger coupe-vent', 'Disponible en tailles M et 2XL'],
-      ar: ['شعار نايك كبير عاكس في الظهر', 'قماش خفيف مريح', 'متوفر بمقاسات M و 2XL'],
-      en: ['Bold reflective back Swoosh graphic', 'Lightweight windproof weave', 'Available in sizes M and 2XL'],
     },
   },
 ];
