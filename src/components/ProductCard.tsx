@@ -28,7 +28,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const defaultAvailableColor =
     product.colors.find((c) => c.inStock !== false) || product.colors[0];
 
-  const [selectedSize, setSelectedSize] = useState<string>(product.sizes[0] || 'M');
+  const defaultAvailableSize =
+    product.sizes.find((s) => !product.soldOutSizes?.includes(s)) || product.sizes[0] || 'M';
+  const [selectedSize, setSelectedSize] = useState<string>(defaultAvailableSize);
   const [selectedColorHex, setSelectedColorHex] = useState<string>(
     defaultAvailableColor?.hex || '#09090b'
   );
@@ -110,8 +112,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const activeColorObj =
     product.colors.find((c) => c.hex === selectedColorHex) || product.colors[0];
 
+  const isSizeSoldOut = (size: string) => Boolean(product.soldOutSizes?.includes(size));
+
   const isSelectionUnavailable =
-    isProductSoldOut || activeColorObj?.inStock === false;
+    isProductSoldOut || activeColorObj?.inStock === false || isSizeSoldOut(selectedSize);
 
   const handleQuickAdd = () => {
     if (isSelectionUnavailable) return;
@@ -380,15 +384,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {/* Size Selector (wraps cleanly on 2-column mobile screens) */}
           <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
             {product.sizes.map((size) => {
-              const isSelected = !isProductSoldOut && selectedSize === size;
+              const isUnavailable = isProductSoldOut || isSizeSoldOut(size);
+              const isSelected = !isUnavailable && selectedSize === size;
               return (
                 <button
                   key={size}
                   type="button"
-                  disabled={isProductSoldOut}
+                  disabled={isUnavailable}
                   onClick={() => setSelectedSize(size)}
                   className={`min-w-[26px] sm:min-w-8 h-6.5 sm:h-8 px-1.5 sm:px-2 text-[10px] sm:text-xs font-mono font-bold rounded-md flex items-center justify-center transition-all ${
-                    isProductSoldOut
+                    isUnavailable
                       ? isDark
                         ? 'bg-white/[0.03] text-zinc-500 border border-white/[0.06] line-through opacity-60 cursor-not-allowed'
                         : 'bg-zinc-100 text-zinc-400 border border-zinc-200 line-through opacity-75 cursor-not-allowed'
@@ -407,7 +412,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                         }
                       : {}
                   }
-                  title={isProductSoldOut ? `${size} · ${t.catalog.soldOut}` : `Taille ${size}`}
+                  title={isUnavailable ? `${size} · ${t.catalog.soldOut}` : `Taille ${size}`}
                 >
                   {size}
                 </button>

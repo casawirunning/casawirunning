@@ -49,7 +49,9 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
   const [selectedColorHex, setSelectedColorHex] = useState<string>(
     initialColorHex || product?.colors[0]?.hex || '#09090b'
   );
-  const [selectedSize, setSelectedSize] = useState<string>(product?.sizes[0] || 'M');
+  const [selectedSize, setSelectedSize] = useState<string>(
+    product?.sizes.find((s) => !product.soldOutSizes?.includes(s)) || product?.sizes[0] || 'M'
+  );
   const [zoom, setZoom] = useState<number>(1);
   const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState<boolean>(false);
@@ -78,7 +80,9 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
     const defaultAvailColor =
       product.colors.find((c) => c.inStock !== false) || product.colors[0];
     setSelectedColorHex(initialColorHex || defaultAvailColor?.hex || '#09090b');
-    setSelectedSize(product.sizes[0] || 'M');
+    setSelectedSize(
+      product.sizes.find((s) => !product.soldOutSizes?.includes(s)) || product.sizes[0] || 'M'
+    );
     setZoom(1);
     setPan({ x: 0, y: 0 });
     setIsAddedRecently(false);
@@ -261,7 +265,7 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
   };
 
   const handleModalAddToCart = () => {
-    if (isSelectionUnavailable) return;
+    if (isSelectionUnavailable || product.soldOutSizes?.includes(selectedSize)) return;
     onAddToCart(product, selectedSize, selectedColorHex);
     setIsAddedRecently(true);
     setTimeout(() => setIsAddedRecently(false), 1500);
@@ -594,15 +598,17 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
             {/* Sizes */}
             <div className="flex flex-wrap items-center gap-1.5">
               {product.sizes.map((size) => {
-                const isSelected = !isProductSoldOut && selectedSize === size;
+                const isUnavailable =
+                  isProductSoldOut || Boolean(product.soldOutSizes?.includes(size));
+                const isSelected = !isUnavailable && selectedSize === size;
                 return (
                   <button
                     key={size}
                     type="button"
-                    disabled={isProductSoldOut}
+                    disabled={isUnavailable}
                     onClick={() => setSelectedSize(size)}
                     className={`min-w-8 h-8 px-2 text-xs font-mono font-bold rounded-md flex items-center justify-center transition-all ${
-                      isProductSoldOut
+                      isUnavailable
                         ? isDark
                           ? 'bg-white/[0.03] text-zinc-500 border border-white/[0.06] line-through opacity-60 cursor-not-allowed'
                           : 'bg-zinc-100 text-zinc-400 border border-zinc-200 line-through opacity-75 cursor-not-allowed'
@@ -621,6 +627,7 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({
                           }
                         : {}
                     }
+                    title={isUnavailable ? `${size} · ${t.catalog.soldOut}` : `Taille ${size}`}
                   >
                     {size}
                   </button>

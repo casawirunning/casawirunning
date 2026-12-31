@@ -40,6 +40,7 @@ export interface Product {
   freeShipping?: boolean;
   tiktokUrl?: string;
   sizes: string[];
+  soldOutSizes?: string[];
   colors: ProductColor[];
   description: LocalizedText;
   features: LocalizedList;

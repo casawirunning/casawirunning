@@ -147,13 +147,14 @@ export const INITIAL_PRODUCTS: Product[] = [
     images: ['/assets/aistudio/image_2ffb27a0.png'],
     imageFit: 'cover',
     badge: {
-      fr: '5 pièces restantes',
-      ar: '5 قطع متبقية',
-      en: '5 Left · Limited',
+      fr: 'Dernière taille : XL',
+      ar: 'المقاس المتبقي: XL',
+      en: 'XL Only · Limited',
     },
     isNewDrop: true,
     inStock: true,
     sizes: ['S', 'M', 'L', 'XL'],
+    soldOutSizes: ['S', 'M', 'L'],
     colors: [
       {
         name: { fr: 'Noir', ar: 'أسود', en: 'Black' },
@@ -161,14 +162,14 @@ export const INITIAL_PRODUCTS: Product[] = [
       },
     ],
     description: {
-      fr: 'Stock limité — seulement 5 pièces restantes ! Ensemble Nike Tech Kangourou noir avec demi-zip montant, poche kangourou zippée et jogger assorti (tailles S, M, L, XL).',
-      ar: 'كمية محدودة — 5 قطع متبقية فقط! طقم نايك تك كانغارو باللون الأسود مع سحاب نصفي وجيب أمامي بسحاب وسروال متناسق (المقاسات S، M، L، XL).',
-      en: 'Limited stock — only 5 pieces left! Black Nike Tech Kangourou half-zip tracksuit with zippered kangaroo front pocket and matching joggers (Sizes S, M, L, XL).',
+      fr: 'Stock limité — taille XL uniquement restante (S, M et L épuisés) ! Ensemble Nike Tech Kangourou noir avec demi-zip montant, poche kangourou zippée et jogger assorti.',
+      ar: 'كمية محدودة — مقاس XL فقط متوفر (S و M و L نفذت كميتها)! طقم نايك تك كانغارو باللون الأسود مع سحاب نصفي وجيب أمامي بسحاب وسروال متناسق.',
+      en: 'Limited stock — XL only remaining (S, M, and L sold out)! Black Nike Tech Kangourou half-zip tracksuit with zippered kangaroo front pocket and matching joggers.',
     },
     features: {
-      fr: ['Édition limitée — 5 pièces restantes', 'Demi-zip & poche kangourou thermocollée', 'Tailles disponibles : S, M, L, XL'],
-      ar: ['إصدار محدود — 5 قطع متبقية فقط', 'سحاب نصفي وجيب كانغارو بسحاب محكم', 'المقاسات المتوفرة: S، M، L، XL'],
-      en: ['Limited stock — only 5 pieces left', 'Half-zip & bonded kangaroo zip pocket', 'Available sizes: S, M, L, XL'],
+      fr: ['Édition limitée — XL uniquement en stock', 'Demi-zip & poche kangourou thermocollée', 'S, M et L épuisés'],
+      ar: ['إصدار محدود — مقاس XL فقط متوفر', 'سحاب نصفي وجيب كانغارو بسحاب محكم', 'S و M و L نفذت كميتها'],
+      en: ['Limited stock — XL only remaining', 'Half-zip & bonded kangaroo zip pocket', 'S, M, and L sold out'],
     },
   },
   {
